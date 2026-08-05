@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+    SEO METADATA
+  ============================================================ -->
+  <title>Snowsport | *nnika</title>
+  <meta name="description" content="Certified Snowsport Instructor based in Engadin, St. Moritz. Teaching skiing and snowboarding in German, English and Italian. Swiss Snowsports certified." />
+  <meta name="author" content="Annika Veclani" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Snowsport | *nnika" />
+  <meta property="og:description" content="Certified Snowsport Instructor based in Engadin, St. Moritz. Teaching skiing and snowboarding in German, English and Italian. Swiss Snowsports certified." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nnika.ch/portfolio/snowsport" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/portfolio-detail.css" />
+</head>
+<body class="detail-page portfolio-subpage">
+
+  <!-- ============================================================
+    BREADCRUMB NAVIGATION
+    *nnika / portfolio / snowsport
+    Kontrast/Hover läuft komplett über die globale Masking-Technik
+    in style.css (mix-blend-mode + filter:invert) — kein
+    Seiten-spezifischer Zusatz nötig.
+  ============================================================ -->
+  <header class="site-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb__home">
+        <img src="../assets/images/k-logo_black.png" alt="*nnika" class="breadcrumb__logo" />
+      </a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="portfolio.html" class="breadcrumb__link">portfolio</a>
+      <span class="breadcrumb__sep">/</span>
+      <span class="breadcrumb__current">snowsport</span>
+    </nav>
+  </header>
+
+
+  <main class="detail-main">
+
+    <!-- ============================================================
+      INTRO + PORTRAIT
+      Text links (2/3), kleines Bild rechts (1/3) im paper-frame.
+      Text in 2 Absätze gesplittet (statt 1 mit <br><br>), damit
+      auf Mobile ein zweites, kleineres Portrait dazwischen Platz
+      hat (.snow-intro__portrait--mobile, siehe CSS) — auf Desktop
+      unsichtbar, nur das grosse Portrait rechts ist dort sichtbar.
+    ============================================================ -->
+    <section class="snow-intro">
+      <div class="snow-intro__text">
+        <h1 class="detail-title">Snowsport</h1>
+        <p class="detail-intro-text">
+          It started at six, with a birthday wish and a lot of persuasion. My grandfather was a ski jumping athlete and a passionate ski instructor, someone who had spent his whole life on two planks. Convincing him to gift me my first snowboard lesson instead of ski poles was no small feat. But he said yes, and that was that.
+        </p>
+
+        <!-- Mobile-Portrait — nur auf schmalen Screens sichtbar,
+             sitzt zwischen den zwei Textabsätzen (siehe CSS) -->
+        <div class="snow-intro__portrait snow-intro__portrait--mobile">
+          <img src="../assets/images/ski.JPG" alt="Annika portrait" />
+          <img src="../assets/images/paper-frame.png" class="paper-frame-overlay" alt="" />
+        </div>
+
+        <p class="detail-intro-text">
+          Since then, snowboarding has never really left. I grew up on the Engadin slopes, spent six seasons teaching at the Swiss Ski School St. Moritz and eventually completed my Swiss Snowsports certification as a Snowsport Instructor with Federal Diploma.
+          A winter at Laax School brought a fresh perspective, new teaching approaches and the chance to coach freestyle lessons at the Freestyle Academy Laax.
+          <br>And then the Engadin pulled me back.
+        </p>
+      </div>
+
+      <!-- Desktop-Portrait — auf Mobile ausgeblendet, siehe CSS -->
+      <div class="snow-intro__portrait project-collage--framed">
+        <img src="../assets/images/ski.JPG" alt="Annika portrait" />
+        <img src="../assets/images/paper-frame.png" class="paper-frame-overlay" alt="" />
+      </div>
+    </section>
+
+
+    <!-- ============================================================
+      SKILLS — volle Breite
+    ============================================================ -->
+    <ul class="project-skills snow-skills">
+      <li>Certified Snow Sports Instructor</li>
+      <li>Coaching in DE, EN, IT</li>
+      <li>Kids & Adults</li>
+      <li>Private Lessons</li>
+      <li>RiskG Certified</li>
+      <li>ISIA Card & ISIA Stamp</li>
+    </ul>
+
+
+    <!-- ============================================================
+      VIDEO — volle Breite
+      Echtes 16:9-Querformat (Desktop), 5:4 auf Mobile — gleicher
+      Rahmen (paper-frame.png) auf beiden Breakpoints.
+    ============================================================ -->
+    <div class="snow-video project-collage--framed">
+      <video autoplay muted loop playsinline>
+        <source src="../assets/videos/snowsport.mp4" type="video/mp4">
+      </video>
+      <img src="../assets/images/paper-frame.png" class="paper-frame-overlay" alt="" />
+    </div>
+
+
+    <!-- ============================================================
+      BACK TO PORTFOLIO BUTTON
+    ============================================================ -->
+    <div class="back-to-portfolio">
+      <a href="portfolio.html" class="back-to-portfolio__button">&lt; Back to Portfolio</a>
+    </div>
+
+  </main>
+
+
+  <!-- ============================================================
+    FOOTER — neuer globaler Standard
+  ============================================================ -->
+  <footer class="site-footer">
+    <div>
+      <div class="site-footer__brand-row">
+        <a href="../index.html" class="site-footer__logo" aria-label="*nnika — back to home">
+          <span class="site-footer__icon site-footer__icon--k"></span>
+        </a>
+        <ul class="site-footer__social">
+          <li>
+            <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="site-footer__icon site-footer__icon--instagram"></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://ch.linkedin.com/in/annikaveclani" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <span class="site-footer__icon site-footer__icon--linkedin"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="site-footer__middle">
+        <p class="site-footer__bio">Annika Veclani is a multimedia producer based in the Engadin, St. Moritz. Specialising in video production, web editorial, social content and motion design, with a focus on lifestyle and the Swiss Alps.</p>
+      </div>
+    </div>
+    <div class="site-footer__links">
+      <a href="mailto:hi@nnika.ch" class="site-footer__link--email">hi@nnika.ch</a>
+      <div class="site-footer__legal-links">
+        <a href="imprint.html" class="site-footer__link">Imprint</a>
+        <span class="site-footer__divider"> | </span>
+        <a href="privacy.html" class="site-footer__link">Privacy Policy</a>
+      </div>
+    </div>
+    <span class="site-footer__copy">© 2026 Annika Veclani</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>

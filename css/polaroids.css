@@ -1,0 +1,242 @@
+/* ============================================================
+   *nnika Portfolio — polaroids.css
+============================================================ */
+
+.polaroid-grid {
+  margin-bottom: 2rem;
+}
+
+.polaroid-item {
+  width: calc(20% - 14px);
+  margin-bottom: 16px;
+  cursor: pointer;
+  transition: transform 0.25s ease;
+  /* Fade-In für neu geladene Karten (Load More) — gesteuert
+     über .is-visible, siehe polaroids.js. Separates opacity-only
+     Timing, damit's nicht mit der Hover-transform-Transition
+     oben kollidiert. */
+  opacity: 0;
+  transition: transform 0.25s ease, opacity 0.4s ease;
+}
+
+.polaroid-item.is-visible {
+  opacity: 1;
+}
+
+.polaroid-item img {
+  width: 100%;
+  height: auto;
+  display: block;
+  filter: drop-shadow(2px 4px 8px rgba(0, 0, 0, 0.15));
+  /* dezenter Rahmen, damit der helle gescannte Polaroid-Rand sich
+     optisch vom butter-gelben Hintergrund abhebt statt zu verschmelzen */
+  outline: 1px solid rgba(46, 46, 48, 0.08);
+  outline-offset: -1px;
+}
+
+.polaroid-item:hover {
+  transform: scale(1.02) translateY(-3px);
+  z-index: 2;
+}
+
+.polaroid-item:hover img {
+  filter: drop-shadow(4px 6px 14px rgba(0, 0, 0, 0.22));
+}
+
+/* Load More */
+.polaroid-load-more {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 4rem;
+}
+
+.polaroid-load-more__btn {
+  font-family: var(--font-main);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--linen);
+  background: var(--graphite);
+  border: none;
+  border-radius: 100px;
+  padding: 0.9em 2.5em;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.15);
+}
+
+.polaroid-load-more__btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
+}
+
+/* Lightbox */
+.polaroid-lightbox {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  align-items: center;
+  justify-content: center;
+}
+
+.polaroid-lightbox.active {
+  display: flex;
+}
+
+.polaroid-lightbox__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(46, 46, 48, 0.75);
+  backdrop-filter: blur(4px);
+  cursor: pointer;
+}
+
+.polaroid-lightbox__panel {
+  position: relative;
+  z-index: 2;
+  /* dunkel statt hell — passt besser zu den hellen Polaroid-Karten
+     als Kontrast, statt mit ihnen zu verschmelzen */
+  background: var(--graphite);
+  border-radius: 4px;
+  padding: 2rem;
+  max-width: 560px;
+  width: 90%;
+  /* Not-Bremse: falls Bild + Meta + Button trotz Bild-Höhenlimit
+     zu hoch werden (z.B. sehr niedriger Viewport), wird das Panel
+     selbst scrollbar statt über den Screen hinauszuwachsen */
+  max-height: 90vh;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.2rem;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  animation: lightboxIn 0.25s ease;
+}
+
+@keyframes lightboxIn {
+  from { opacity: 0; transform: scale(0.95) translateY(8px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+.polaroid-lightbox__close {
+  position: absolute;
+  top: 0.8rem;
+  right: 1rem;
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: var(--linen);
+  opacity: 0.5;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+}
+.polaroid-lightbox__close:hover { opacity: 1; }
+
+.polaroid-lightbox__img {
+  /* Haupt-Fix: Hochformat-Polaroids wurden vorher beliebig hoch
+     (nur width:100% war gesetzt), dadurch wuchs das Panel über
+     den Screen hinaus und Buttons wurden abgeschnitten */
+  max-width: 100%;
+  max-height: 60vh;
+  width: auto;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+.polaroid-lightbox__download {
+  font-family: var(--font-main);
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--linen);
+  text-decoration: none;
+  border: 1.5px solid var(--linen);
+  border-radius: 100px;
+  padding: 0.6em 1.8em;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.polaroid-lightbox__download:hover {
+  background: var(--linen);
+  color: var(--graphite);
+}
+
+
+/* ------------------------------------------------------------
+   MOBILE GRID
+   War fix auf 5 Spalten (calc(20% - 14px)) — auf schmalen Screens
+   dadurch viel zu klein zum Antippen. 2 Spalten auf Mobile, dafür
+   deutlich grössere, gut anklickbare Karten.
+------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .polaroid-item {
+    width: calc(50% - 8px);
+  }
+}
+
+
+/* ------------------------------------------------------------
+   SEITEN-FADE-IN beim Laden
+   Bewusst über .polaroids-detail (Body-Klasse, nur auf dieser
+   Seite vorhanden) gescoped, statt die geteilten Klassen
+   .site-header / .detail-intro direkt in style.css bzw.
+   portfolio-detail.css anzufassen — die werden auch von anderen
+   Portfolio-Detailseiten genutzt und sollen davon unberührt bleiben.
+   Die Polaroid-Karten selbst haben schon ihren eigenen Fade-In
+   (siehe .polaroid-item.is-visible, gesteuert von polaroids.js).
+------------------------------------------------------------ */
+@keyframes polaroidsFadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.polaroids-detail .site-header,
+.polaroids-detail .detail-intro {
+  opacity: 0;
+  animation: polaroidsFadeInUp 0.6s ease forwards;
+}
+
+.polaroids-detail .site-header  { animation-delay: 0.05s; }
+.polaroids-detail .detail-intro { animation-delay: 0.2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroids-detail .site-header,
+  .polaroids-detail .detail-intro {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+/* ------------------------------------------------------------
+   Logo-Kontrast (Farbe) + Hover-Zoom laufen jetzt global über
+   style.css (.breadcrumb__logo, mix-blend-mode Masking-Technik) —
+   hier nichts mehr Seiten-spezifisches nötig.
+------------------------------------------------------------ */
+
+
+/* ------------------------------------------------------------
+   FOOTER FADE-IN — wartet auf echtes Masonry-Layout-Ende
+   Der Footer bleibt unsichtbar, bis polaroids.js bestätigt, dass
+   Masonry beim ersten Laden fertig positioniert hat (Klasse
+   .is-visible). Vorher hätte das Grid kurz die "ungestylte" Höhe
+   (Karten normal gestapelt statt im Raster), wodurch der Footer
+   kurz an falscher Stelle stünde und beim Layout-Wechsel sichtbar
+   "springen" würde — genau das Problem, das wir hier fixen.
+------------------------------------------------------------ */
+.polaroids-detail .site-footer {
+  opacity: 0;
+  transition: opacity 0.5s ease;
+}
+
+.polaroids-detail .site-footer.is-visible {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroids-detail .site-footer {
+    transition: none;
+    opacity: 1;
+  }
+}

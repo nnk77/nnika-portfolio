@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>*nnika | Multimedia Producer</title>
+  <meta name="description" content="Lifestyle content rooted in the Engadin. Video, photography, editorial and social content." />
+
+  <!-- Favicon — k-logo_yellow.png, Butter-Gelb funktioniert auf hellen
+       und dunklen Browser-Tabs gleichermassen gut (im Gegensatz zu
+       k-logo_black.png, das auf dunklen Tabs kaum sichtbar wäre) -->
+  <link rel="icon" type="image/png" href="assets/images/k-logo_yellow.png" />
+  <link rel="apple-touch-icon" href="assets/images/k-logo_yellow.png" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://nnika.ch" />
+  <meta property="og:site_name" content="*nnika" />
+  <meta property="og:title" content="*nnika | Multimedia Producer" />
+  <meta property="og:description" content="Lifestyle content rooted in the Engadin. Video, photography, editorial and social content." />
+  <meta property="og:image" content="https://nnika.ch/assets/images/opengraph.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter / X Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="*nnika | Multimedia Producer" />
+  <meta name="twitter:description" content="Lifestyle content rooted in the Engadin. Video, photography, editorial and social content." />
+  <meta name="twitter:image" content="https://nnika.ch/assets/images/opengraph.png" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body class="home">
+
+  <!-- BACKGROUND — temporär Foto statt Video (für erste Bewerbungen),
+       finales Hintergrundvideo folgt später.
+       Zwei Auflösungsstufen: unter 768px lädt der Browser NUR die
+       Mobile-Version (kleinere Datei), ab 768px NUR die Desktop-
+       Version — nie beide gleichzeitig, spart Ladezeit auf Mobile. -->
+  <picture>
+    <source media="(max-width: 767px)" srcset="assets/images/background-mobile.jpg">
+    <img
+      class="home__bg-video"
+      src="assets/images/background.jpg"
+      alt=""
+      aria-hidden="true"
+    />
+  </picture>
+
+  <div class="home__bg-fallback" aria-hidden="true"></div>
+
+  <!-- LOGO oben links — gleiche Position wie breadcrumb__logo auf anderen Seiten
+       data-cursor="dark": Logo ist gelb, ein gelber Cursor würde
+       darüber untergehen -->
+  <div class="home__logo" aria-label="*nnika logo" data-cursor="dark">
+    <img src="assets/images/k-logo_yellow.png" alt="*k" />
+  </div>
+
+  <!-- *nnika ANIMATION mittig
+       Zwei Quellen für Alpha-Transparenz browserübergreifend:
+       - HEVC/hvc1 (.mov) → wird von Safari genutzt (kann kein Alpha-WebM)
+       - VP9 (.webm) → wird von Chrome/Firefox genutzt (kann kein Alpha-HEVC)
+       Der Browser probiert die <source>-Elemente der Reihe nach durch
+       und nimmt die erste, die er abspielen kann. -->
+  <div class="home__brand" aria-label="*nnika animated logo">
+    <video
+      class="home__brand-video"
+      autoplay
+      muted
+      loop
+      playsinline
+    >
+      <source src="assets/videos/nnika-logo.mov" type="video/mp4; codecs=hvc1">
+      <source src="assets/videos/nnika-logo.webm" type="video/webm">
+    </video>
+  </div>
+
+  <!-- NAVIGATION
+       Unten links: Portfolio, Polaroids, About
+       About-Link rechts unten entfernt — ist jetzt links dabei
+       data-cursor="dark" auf <ul>: gilt automatisch für alle
+       Links darin (closest() in main.js findet den Treffer auch
+       bei Klick/Hover auf die <a> Kinder) — Nav-Text ist gelb,
+       ein gelber Cursor würde darüber untergehen -->
+  <nav class="home__nav" aria-label="Main navigation">
+    <ul class="home__nav-main" data-cursor="dark">
+      <li><a href="pages/portfolio.html">Portfolio</a></li>
+      <li><a href="pages/polaroids.html">Polaroids</a></li>
+      <li><a href="pages/about.html">About</a></li>
+    </ul>
+  </nav>
+
+  <!-- SOCIAL ICONS unten rechts — spiegelbildlich zur Nav unten links
+       data-cursor="dark": Icons sind gelb, gleicher Grund wie bei
+       der Nav — einfach entfernen falls hier lieber der Standard-
+       Butter-Cursor bleiben soll -->
+  <nav class="home__social" aria-label="Social links">
+    <ul class="home__social-list" data-cursor="dark">
+      <li>
+        <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
+          <span class="home__social-icon home__social-icon--instagram"></span>
+        </a>
+      </li>
+      <li>
+        <a href="https://ch.linkedin.com/in/annikaveclani" target="_blank" rel="noopener" aria-label="LinkedIn">
+          <span class="home__social-icon home__social-icon--linkedin"></span>
+        </a>
+      </li>
+      <li>
+        <a href="mailto:hi@nnika.ch" aria-label="Email">
+          <span class="home__social-icon home__social-icon--email"></span>
+        </a>
+      </li>
+    </ul>
+  </nav>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

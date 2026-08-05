@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Polaroids | *nnika</title>
+  <meta name="description" content="A personal polaroid archive from the Engadin and beyond. Scanned, restored and free to download. Because some moments deserve to last." />
+  <meta name="author" content="Annika Veclani" />
+  <meta property="og:title" content="Polaroids | *nnika" />
+  <meta property="og:description" content="A personal polaroid archive from the Engadin and beyond. Scanned, restored and free to download. Because some moments deserve to last." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nnika.ch/polaroids" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/portfolio-detail.css" />
+  <link rel="stylesheet" href="../css/polaroids.css" />
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/masonry/4.2.2/masonry.pkgd.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.imagesloaded/5.0.0/imagesloaded.pkgd.min.js" defer></script>
+</head>
+<body class="detail-page polaroids-detail">
+
+  <header class="site-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb__home">
+        <img src="../assets/images/k-logo_black.png" alt="*nnika" class="breadcrumb__logo" />
+      </a>
+      <span class="breadcrumb__sep">/</span>
+      <span class="breadcrumb__current">polaroids</span>
+    </nav>
+  </header>
+
+  <main class="detail-main">
+
+    <section class="detail-intro">
+      <h1 class="detail-title">Here & Gone.</h1>
+      <p class="detail-intro-text">
+        A polaroid captures the moment twice: once through the lens, once as it slowly
+        develops in your hands. No retakes, no edits, no copies. But they yellow,
+        scratch and eventually disappear. So this is the archive: every photo scanned
+        and kept here, sharp, permanent and free to download.
+      </p>
+    </section>
+
+    <!-- Grid wird automatisch aus assets/polaroids/index.json geladen -->
+    <div class="polaroid-grid" id="polaroidGrid"></div>
+
+    <div class="polaroid-load-more">
+      <button class="polaroid-load-more__btn" id="loadMoreBtn" style="display:none;">Load more</button>
+    </div>
+
+    <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt) -->
+    <div class="polaroid-lightbox" id="polaroidLightbox" aria-hidden="true">
+      <div class="polaroid-lightbox__backdrop" id="lightboxBackdrop"></div>
+      <div class="polaroid-lightbox__panel">
+        <button class="polaroid-lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
+        <img class="polaroid-lightbox__img" id="lightboxImg" src="" alt="" />
+        <a class="polaroid-lightbox__download" id="lightboxDownload" href="" download>Download ↓</a>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="site-footer">
+    <div>
+      <div class="site-footer__brand-row">
+        <a href="../index.html" class="site-footer__logo" aria-label="*nnika — back to home">
+          <span class="site-footer__icon site-footer__icon--k"></span>
+        </a>
+        <ul class="site-footer__social">
+          <li>
+            <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="site-footer__icon site-footer__icon--instagram"></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://ch.linkedin.com/in/annikaveclani" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <span class="site-footer__icon site-footer__icon--linkedin"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="site-footer__middle">
+        <p class="site-footer__bio">Annika Veclani is a multimedia producer based in the Engadin, St. Moritz. Specialising in video production, web editorial, social content and motion design, with a focus on lifestyle and the Swiss Alps.</p>
+      </div>
+    </div>
+    <div class="site-footer__links">
+      <a href="mailto:hi@nnika.ch" class="site-footer__link--email">hi@nnika.ch</a>
+      <div class="site-footer__legal-links">
+        <a href="imprint.html" class="site-footer__link">Imprint</a>
+        <span class="site-footer__divider"> | </span>
+        <a href="privacy.html" class="site-footer__link">Privacy Policy</a>
+      </div>
+    </div>
+    <span class="site-footer__copy">© 2026 Annika Veclani</span>
+  </footer>
+
+  <script src="../js/polaroids.js" defer></script>
+</body>
+</html>

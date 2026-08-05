@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- ============================================================
+    SEO METADATA
+  ============================================================ -->
+  <title>Photography | *nnika</title>
+  <meta name="description" content="Photography by Annika Veclani. A collection of images shot on Fujifilm, Analog, Sony and Canon. Photography from the Swiss Alps." />
+  <meta name="author" content="Annika Veclani" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Photography | *nnika" />
+  <meta property="og:description" content="Photography by Annika Veclani. A collection of images shot on Fujifilm, Analog, Sony and Canon. Photography from the Swiss Alps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nnika.ch/portfolio/photography" />
+
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/portfolio-detail.css" />
+  <link rel="stylesheet" href="../css/portfolio-photo.css" />
+</head>
+<body class="detail-page portfolio-subpage">
+
+  <!-- ============================================================
+    BREADCRUMB NAVIGATION
+    Gleiche Struktur wie alle anderen Portfolio-Detailseiten —
+    Kontrast/Hover läuft komplett über die globale Masking-Technik
+    in style.css (mix-blend-mode + filter:invert), kein separates
+    header-theme.js mehr nötig (existierte nie als fertige Datei).
+  ============================================================ -->
+  <header class="site-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html" class="breadcrumb__home">
+        <img src="../assets/images/k-logo_black.png" alt="*nnika" class="breadcrumb__logo" />
+      </a>
+      <span class="breadcrumb__sep">/</span>
+      <a href="portfolio.html" class="breadcrumb__link">portfolio</a>
+      <span class="breadcrumb__sep">/</span>
+      <span class="breadcrumb__current">photography</span>
+    </nav>
+  </header>
+
+
+  <main class="detail-main">
+
+    <!-- ============================================================
+      INTRO
+    ============================================================ -->
+    <section class="detail-intro">
+      <h1 class="detail-title">Photography</h1>
+      <p class="detail-intro-text">
+        It started with old cameras. A summer job during high school brought me to a photographer's studio in Italy, where I spent weeks sorting, scanning and retouching glass-plate archive photos for the centenary reconstruction of Ponte di Legno, a town rebuilt a hundred years after wartime bombardments. White cotton gloves, a massive archive and Photoshop.
+        <br><br>
+        Since then, cameras have stayed close: film cameras, digicams, camcorders, anything with a bit of character. Photography is still more hobby than profession, but this is a small collection of what comes out of it.
+      </p>
+    </section>
+
+
+    <!-- ============================================================
+      FILTER BUTTONS
+      iPhone-Tab entfernt (🟡 bei Bedarf später wieder ergänzbar,
+      siehe Chat — CSS/JS dafür bewusst nicht gelöscht).
+      "Analogue" → "Analog" (nur sichtbarer Text, data-filter-Wert
+      bleibt "analogue" damit nichts anderes brechen kann).
+    ============================================================ -->
+    <div class="photo-filters" role="group" aria-label="Filter by camera">
+      <button class="photo-filter-btn active" data-filter="fujifilm">Fujifilm X100VI</button>
+      <button class="photo-filter-btn" data-filter="canon">Canon IXUS 70</button>
+      <button class="photo-filter-btn" data-filter="sony">Sony A7III</button>
+      <button class="photo-filter-btn" data-filter="analogue">Analog</button>
+    </div>
+
+
+    <!-- ============================================================
+      KAMERA-BESCHREIBUNG
+    ============================================================ -->
+    <div class="camera-description" id="cameraDescription">
+      <p class="camera-description__text active" data-description="fujifilm">My travel camera. Compact, no lens changes, always in the bag. The built-in film simulations are a bit of a contradiction for someone who loves analogue, but loading a film recipe and getting that grainy, filmy look straight out of camera is hard to argue with. Fast, fun and surprisingly versatile.</p>
+      <p class="camera-description__text" data-description="analogue">No fixed camera here. Olympus, Minolta, Nikon, Kodak disposables, whatever shows up at a flea market or in someone's basement. The point is the experiment: different cameras, different film stocks, different colours, different scanning processes. Sometimes developed myself, sometimes by a lab. Always a bit of a surprise.</p>
+      <p class="camera-description__text" data-description="sony">Technically my video camera. But the images it produces are too good to leave it only for filming. Different lenses, different moods. It comes out when the work calls for it and sometimes just because.</p>
+      <p class="camera-description__text" data-description="canon">Took a while to find this one secondhand, but I knew exactly what I was looking for: that sharp, boxy design with no soft edges, and a viewfinder. 7.1 megapixels, soft tones and a grainy pixel quality that just works. Fits in a jeans pocket, a bike bag or a snowboard jacket. The grab-and-go camera for sport, day trips and behind the scenes.</p>
+    </div>
+
+
+    <!-- ============================================================
+      CANON TRIP GRID (Canon IXUS 70)
+      Durchgehend 3:4 → .photo-trip-grid--uniform (CSS-Grid, 4 Sp.)
+    ============================================================ -->
+    <div class="photo-trip-grid photo-trip-grid--uniform hidden" id="canonGrid">
+
+      <div class="photo-camera-card">
+        <img src="../assets/images/camera_canon.png" alt="Canon IXUS 70" />
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="alpstein"
+           data-path="../assets/photography/canon/"
+           data-images="1.1_alpstein.jpg,1.2_alpstein.jpg,1.3_alpstein.jpg,1.4_alpstein.jpg,1.5_alpstein.jpg">
+        <img src="../assets/photography/canon/1.1_alpstein.jpg" alt="Alpstein" loading="lazy" />
+        <span class="photo-trip-card__tag">Alpstein</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="diavolezza"
+           data-path="../assets/photography/canon/"
+           data-images="2.1_diavolezza.jpg,2.2_diavolezza.jpg,2.3_diavolezza.jpg,2.4_diavolezza.jpg,2.5_diavolezza.jpg">
+        <img src="../assets/photography/canon/2.1_diavolezza.jpg" alt="Diavolezza" loading="lazy" />
+        <span class="photo-trip-card__tag">Diavolezza</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="fuerte"
+           data-path="../assets/photography/canon/"
+           data-images="3.1_fuerte.jpg,3.2_fuerte.jpg,3.3_fuerte.jpg,3.4_fuerte.jpg,3.5_fuerte.jpg">
+        <img src="../assets/photography/canon/3.1_fuerte.jpg" alt="Fuerte" loading="lazy" />
+        <span class="photo-trip-card__tag">Fuerteventura</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="berlin"
+           data-path="../assets/photography/canon/"
+           data-images="4.1_berlin.jpg,4.2_berlin.jpg,4.3_berlin.jpg,4.4_berlin.jpg,4.5_berlin.jpg">
+        <img src="../assets/photography/canon/4.1_berlin.jpg" alt="Berlin" loading="lazy" />
+        <span class="photo-trip-card__tag">Berlin</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="zelten"
+           data-path="../assets/photography/canon/"
+           data-images="5.1_zelten.jpg,5.2_zelten.jpg,5.3_zelten.jpg,5.4_zelten.jpg,5.5_zelten.jpg">
+        <img src="../assets/photography/canon/5.1_zelten.jpg" alt="Zelten" loading="lazy" />
+        <span class="photo-trip-card__tag">Lej da l'Ova Cotschna</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="norwegen"
+           data-path="../assets/photography/canon/"
+           data-images="6.1_norwegen.jpg,6.2_norwegen.jpg,6.3_norwegen.jpg,6.4_norwegen.jpg,6.5_norwegen.jpg">
+        <img src="../assets/photography/canon/6.1_norwegen.jpg" alt="Norwegen" loading="lazy" />
+        <span class="photo-trip-card__tag">Norway</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="fiori"
+           data-path="../assets/photography/canon/"
+           data-images="7.1_fiori.jpg,7.2_fiori.jpg,7.3_fiori.jpg,7.4_fiori.jpg,7.5_fiori.jpg">
+        <img src="../assets/photography/canon/7.1_fiori.jpg" alt="Fiori" loading="lazy" />
+        <span class="photo-trip-card__tag">Sentiero dei Fiori</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="gletscher"
+           data-path="../assets/photography/canon/"
+           data-images="8.1_gletscher.jpg,8.2_gletscher.jpg,8.3_gletscher.jpg,8.4_gletscher.jpg,8.5_gletscher.jpg">
+        <img src="../assets/photography/canon/8.1_gletscher.jpg" alt="Gletscher" loading="lazy" />
+        <span class="photo-trip-card__tag">Vadret Pers</span>
+      </div>
+
+    </div><!-- /photo-trip-grid (Canon) -->
+
+
+    <!-- ============================================================
+      FUJIFILM TRIP GRID (Fujifilm X100VI)
+      Durchgehend 3:4 → .photo-trip-grid--uniform (CSS-Grid, 4 Sp.)
+    ============================================================ -->
+    <div class="photo-trip-grid photo-trip-grid--uniform hidden" id="fujifilmGrid">
+
+      <div class="photo-camera-card">
+        <img src="../assets/images/camera_fujifilm.png" alt="Fujifilm X100VI" />
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="costa-rica-1"
+           data-path="../assets/photography/fujifilm/"
+           data-images="1.1_costa-rica.jpg,1.2_costa-rica.jpg,1.3_costa-rica.jpg,1.4_costa-rica.jpg">
+        <img src="../assets/photography/fujifilm/1.1_costa-rica.jpg" alt="Costa Rica" loading="lazy" />
+        <span class="photo-trip-card__tag">Costa Rica</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="engadin"
+           data-path="../assets/photography/fujifilm/"
+           data-images="2.1_engadin.jpg,2.2_engadin.jpg,2.3_engadin.jpg,2.4_engadin.jpg">
+        <img src="../assets/photography/fujifilm/2.1_engadin.jpg" alt="Engadin" loading="lazy" />
+        <span class="photo-trip-card__tag">Muottas Muragl</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="panda-1"
+           data-path="../assets/photography/fujifilm/"
+           data-images="3.1_panda.jpg,3.2_panda.jpg,3.3_panda.jpg,3.4_panda.jpg">
+        <img src="../assets/photography/fujifilm/3.1_panda.jpg" alt="Panda" loading="lazy" />
+        <span class="photo-trip-card__tag">On the Road</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="costa-rica-2"
+           data-path="../assets/photography/fujifilm/"
+           data-images="4.1_costa-rica.jpg,4.2_costa-rica.jpg,4.3_costa-rica.jpg,4.4_costa-rica.jpg,4.5_costa-rica.jpg">
+        <img src="../assets/photography/fujifilm/4.1_costa-rica.jpg" alt="Costa Rica" loading="lazy" />
+        <span class="photo-trip-card__tag">Santa Teresa</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="mexico-1"
+           data-path="../assets/photography/fujifilm/"
+           data-images="5.1_mexico.jpg,5.2_mexico.jpg,5.3_mexico.jpg,5.4_mexico.jpg">
+        <img src="../assets/photography/fujifilm/5.1_mexico.jpg" alt="Mexico" loading="lazy" />
+        <span class="photo-trip-card__tag">Oaxaca</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="panda-2"
+           data-path="../assets/photography/fujifilm/"
+           data-images="6.1_panda.jpg,6.2_panda.jpg,6.3_panda.jpg,6.4_panda.jpg">
+        <img src="../assets/photography/fujifilm/6.1_panda.jpg" alt="Panda" loading="lazy" />
+        <span class="photo-trip-card__tag">Berninapass</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="mexico-2"
+           data-path="../assets/photography/fujifilm/"
+           data-images="7.1_mexico.jpg,7.2_mexico.jpg,7.3_mexico.jpg,7.4_mexico.jpg,7.5_mexico.jpg">
+        <img src="../assets/photography/fujifilm/7.1_mexico.jpg" alt="Mexico" loading="lazy" />
+        <span class="photo-trip-card__tag">Mexico</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="snow"
+           data-path="../assets/photography/fujifilm/"
+           data-images="8.1_snow.jpg,8.2_snow.jpg,8.3_snow.jpg,8.4_snow.jpg,8.5_snow.jpg">
+        <img src="../assets/photography/fujifilm/8.1_snow.jpg" alt="Snow" loading="lazy" />
+        <span class="photo-trip-card__tag">Corvatsch</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="mexico-3"
+           data-path="../assets/photography/fujifilm/"
+           data-images="10.1_mexico.jpg,10.2_mexico.jpg,10.3_mexico.jpg">
+        <img src="../assets/photography/fujifilm/10.1_mexico.jpg" alt="Mexico" loading="lazy" />
+        <span class="photo-trip-card__tag">Puerto Escondido</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="beanie"
+           data-path="../assets/photography/fujifilm/"
+           data-images="11.1_beanie.jpg,11.2_beanie.jpg,11.3_beanie.jpg,11.4_beanie.jpg,11.5_beanie.jpg">
+        <img src="../assets/photography/fujifilm/11.1_beanie.jpg" alt="Beanie" loading="lazy" />
+        <span class="photo-trip-card__tag">Headhugs by *k</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="mexico-4"
+           data-path="../assets/photography/fujifilm/"
+           data-images="12.1_mexico.jpg,12.2_mexico.jpg,12.3_mexico.jpg,12.4_mexico.jpg,12.5_mexico.jpg">
+        <img src="../assets/photography/fujifilm/12.1_mexico.jpg" alt="Mexico" loading="lazy" />
+        <span class="photo-trip-card__tag">Oaxaca</span>
+      </div>
+
+    </div><!-- /photo-trip-grid (Fujifilm) -->
+
+
+    <!-- ============================================================
+      ANALOG TRIP GRID
+      GEMISCHTE Formate (Hoch- & Querformat) → normale
+      .photo-trip-grid (Flexbox, KEIN --uniform mehr) — alle Karten
+      gleiche Höhe, Breite variiert automatisch je nach Format.
+    ============================================================ -->
+    <div class="photo-trip-grid hidden" id="analogueGrid">
+
+      <div class="photo-camera-card">
+        <img src="../assets/images/camera_analogue.png" alt="Analog" />
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="peter"
+           data-path="../assets/photography/analogue/"
+           data-images="1.1_peter.jpg,1.2_peter.jpg,1.3_peter.jpg">
+        <img src="../assets/photography/analogue/1.1_peter.jpg" alt="Peter" loading="lazy" />
+        <span class="photo-trip-card__tag">Peter</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="liguria"
+           data-path="../assets/photography/analogue/"
+           data-images="5.1_liguria.JPG,5.2_liguria.JPG,5.3_liguria.JPG,5.4_liguria.JPG,5.5_liguria.JPG">
+        <img src="../assets/photography/analogue/5.1_liguria.JPG" alt="Liguria" loading="lazy" />
+        <span class="photo-trip-card__tag">Liguria</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="fuerteventura"
+           data-path="../assets/photography/analogue/"
+           data-images="2.1_fuerteventura.JPG,2.2_fuerteventura.JPG,2.3_fuerteventura.JPG,2.4_fuerteventura.JPG">
+        <img src="../assets/photography/analogue/2.1_fuerteventura.JPG" alt="Fuerteventura" loading="lazy" />
+        <span class="photo-trip-card__tag">Fuerteventura</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="engadin"
+           data-path="../assets/photography/analogue/"
+           data-images="9.1_engadin.JPG,9.2_engadin.JPG,9.3_engadin.JPG">
+        <img src="../assets/photography/analogue/9.1_engadin.JPG" alt="Engadin" loading="lazy" />
+        <span class="photo-trip-card__tag">Engadin</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="lucca"
+           data-path="../assets/photography/analogue/"
+           data-images="7.1_lucca.JPG,7.2_lucca.JPG,7.3_lucca.JPG,7.4_lucca.JPG">
+        <img src="../assets/photography/analogue/7.1_lucca.JPG" alt="Lucca" loading="lazy" />
+        <span class="photo-trip-card__tag">Lucca</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="staz"
+           data-path="../assets/photography/analogue/"
+           data-images="8.1_staz.jpg,8.2_staz.jpg,8.3_staz.jpg,8.4_staz.jpg">
+        <img src="../assets/photography/analogue/8.1_staz.jpg" alt="Staz" loading="lazy" />
+        <span class="photo-trip-card__tag">Staz</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="mirko"
+           data-path="../assets/photography/analogue/"
+           data-images="4.1_mirko.jpg,4.2_mirko.jpg">
+        <img src="../assets/photography/analogue/4.1_mirko.jpg" alt="Mirko" loading="lazy" />
+        <span class="photo-trip-card__tag">Mirko</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="skitour"
+           data-path="../assets/photography/analogue/"
+           data-images="10.1_skitour.jpg,10.2_skitour.jpg,10.3_skitour.jpg,10.4_skitour.jpg,10.5_skitour.jpg">
+        <img src="../assets/photography/analogue/10.1_skitour.jpg" alt="Skitour" loading="lazy" />
+        <span class="photo-trip-card__tag">Skitour</span>
+      </div>
+
+    </div><!-- /photo-trip-grid (Analog) -->
+
+
+    <!-- ============================================================
+      SONY TRIP GRID (Sony A7III)
+      GEMISCHTE Formate (Hoch- & Querformat) → normale
+      .photo-trip-grid (Flexbox, KEIN --uniform mehr) — alle Karten
+      gleiche Höhe, Breite variiert automatisch je nach Format.
+    ============================================================ -->
+    <div class="photo-trip-grid hidden" id="sonyGrid">
+
+      <div class="photo-camera-card">
+        <img src="../assets/images/camera_sony.png" alt="Sony A7III" />
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="hike"
+           data-path="../assets/photography/sony/"
+           data-images="1.1_hike.jpg,1.2_hike.jpg,1.3_hike.jpg">
+        <img src="../assets/photography/sony/1.1_hike.jpg" alt="Hike" loading="lazy" />
+        <span class="photo-trip-card__tag">Hike</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="leon"
+           data-path="../assets/photography/sony/"
+           data-images="2.1_leon.jpg,2.2_leon.jpg,2.3_leon.jpg,2.4_leon.jpg">
+        <img src="../assets/photography/sony/2.1_leon.jpg" alt="Leon" loading="lazy" />
+        <span class="photo-trip-card__tag">Leon</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="visuelle-2"
+           data-path="../assets/photography/sony/"
+           data-images="9.1_visuelle.jpg,9.2_visuelle.jpg,9.3_visuelle.jpg">
+        <img src="../assets/photography/sony/9.1_visuelle.jpg" alt="Visuelle" loading="lazy" />
+        <span class="photo-trip-card__tag">Visuelle</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="seminar"
+           data-path="../assets/photography/sony/"
+           data-images="6.1_seminar.jpg,6.2_seminar.jpg,6.3_seminar.jpg,6.4_seminar.jpg,6.5_seminar.jpg">
+        <img src="../assets/photography/sony/6.1_seminar.jpg" alt="Seminar" loading="lazy" />
+        <span class="photo-trip-card__tag">Seminar</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="sue"
+           data-path="../assets/photography/sony/"
+           data-images="4.1_sue.jpg,4.2_sue.jpg,4.3_sue.jpg,4.4_sue.jpg,4.5_sue.jpg">
+        <img src="../assets/photography/sony/4.1_sue.jpg" alt="Sue" loading="lazy" />
+        <span class="photo-trip-card__tag">Sue</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="bea"
+           data-path="../assets/photography/sony/"
+           data-images="10.1_bea.jpg,10.2_bea.jpg,10.3_bea.jpg,10.4_bea.jpg,10.5_bea.jpg">
+        <img src="../assets/photography/sony/10.1_bea.jpg" alt="Bea" loading="lazy" />
+        <span class="photo-trip-card__tag">Bea</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="norway"
+           data-path="../assets/photography/sony/"
+           data-images="5.1_norway.jpg,5.2_norway.jpg,5.3_norway.jpg">
+        <img src="../assets/photography/sony/5.1_norway.jpg" alt="Norway" loading="lazy" />
+        <span class="photo-trip-card__tag">Norway</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="staz"
+           data-path="../assets/photography/sony/"
+           data-images="11.1_staz.jpg,11.2_staz.jpg,11.3_staz.jpg,11.4_staz.jpg,11.5_staz.jpg">
+        <img src="../assets/photography/sony/11.1_staz.jpg" alt="Staz" loading="lazy" />
+        <span class="photo-trip-card__tag">Staz</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="ski"
+           data-path="../assets/photography/sony/"
+           data-images="7.1_ski.jpg,7.2_ski.jpg,7.3_ski.jpg,7.4_ski.jpg,7.5_ski.jpg">
+        <img src="../assets/photography/sony/7.1_ski.jpg" alt="Ski" loading="lazy" />
+        <span class="photo-trip-card__tag">Ski</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="visuelle-1"
+           data-path="../assets/photography/sony/"
+           data-images="3.1_visuelle.jpg,3.2_visuelle.jpg,3.3_visuelle.jpg,3.4_visuelle.jpg">
+        <img src="../assets/photography/sony/3.1_visuelle.jpg" alt="Visuelle" loading="lazy" />
+        <span class="photo-trip-card__tag">Visuelle</span>
+      </div>
+
+    </div><!-- /photo-trip-grid (Sony) -->
+
+
+    <!-- ============================================================
+      BACK TO PORTFOLIO BUTTON
+    ============================================================ -->
+    <div class="back-to-portfolio">
+      <a href="portfolio.html" class="back-to-portfolio__button">&lt; Back to Portfolio</a>
+    </div>
+
+  </main>
+
+
+  <!-- ============================================================
+    FOOTER — neuer globaler Standard
+  ============================================================ -->
+  <footer class="site-footer">
+    <div>
+      <div class="site-footer__brand-row">
+        <a href="../index.html" class="site-footer__logo" aria-label="*nnika — back to home">
+          <span class="site-footer__icon site-footer__icon--k"></span>
+        </a>
+        <ul class="site-footer__social">
+          <li>
+            <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="site-footer__icon site-footer__icon--instagram"></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://ch.linkedin.com/in/annikaveclani" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <span class="site-footer__icon site-footer__icon--linkedin"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="site-footer__middle">
+        <p class="site-footer__bio">Annika Veclani is a multimedia producer based in the Engadin, St. Moritz. Specialising in video production, web editorial, social content and motion design, with a focus on lifestyle and the Swiss Alps.</p>
+      </div>
+    </div>
+    <div class="site-footer__links">
+      <a href="mailto:hi@nnika.ch" class="site-footer__link--email">hi@nnika.ch</a>
+      <div class="site-footer__legal-links">
+        <a href="imprint.html" class="site-footer__link">Imprint</a>
+        <span class="site-footer__divider"> | </span>
+        <a href="privacy.html" class="site-footer__link">Privacy Policy</a>
+      </div>
+    </div>
+    <span class="site-footer__copy">© 2026 Annika Veclani</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+  <script src="../js/photo-filter.js"></script>
+</body>
+</html>

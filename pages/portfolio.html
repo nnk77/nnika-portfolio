@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Annika Veclani | *nnika</title>
+  <meta name="description" content="Annika Veclani, multimedia producer based in the Engadin, St. Moritz. Video, web editorial, social content and motion design rooted in lifestyle and the Alps." />
+  <meta name="author" content="Annika Veclani" />
+  <meta property="og:title" content="Portfolio Annika Veclani | *nnika" />
+  <meta property="og:description" content="Annika Veclani, multimedia producer based in the Engadin, St. Moritz. Video, web editorial, social content and motion design rooted in lifestyle and the Alps." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://www.nnika.ch/portfolio" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/portfolio.css" />
+</head>
+<body class="portfolio">
+
+  <header class="site-header">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <!-- Logo-Kontrast läuft jetzt über die globale Masking-Technik
+           in style.css (mix-blend-mode + filter:invert) — kein
+           Farbwechsel-JS mehr nötig, passt sich automatisch an
+           jeden Hintergrund an (auch das Teppich-Foto hier). -->
+      <a href="../index.html" class="breadcrumb__home">
+        <img src="../assets/images/k-logo_black.png"
+             alt="*nnika"
+             class="breadcrumb__logo" />
+      </a>
+      <span class="breadcrumb__sep">/</span>
+      <span class="breadcrumb__current">portfolio</span>
+    </nav>
+  </header>
+
+  <div class="portfolio__carpet" aria-hidden="true">
+    <img src="../assets/images/carpet-v7.JPG" alt="" />
+  </div>
+
+  <div class="portfolio__intro">
+    <h1 class="portfolio__intro-title">A bit of everything.<br>A few things really well.</h1>
+    <p class="portfolio__intro-text">
+      Multimedia Production teaches you to see the whole picture. Over the years,
+      that broad foundation turned into something more focused: video production,
+      web editorial, social content and motion design, all tied together by a
+      love for lifestyle and the outdoors. Based in St. Moritz. Switzerland.
+    </p>
+  </div>
+
+  <main class="portfolio__main">
+    <div class="portfolio__stage">
+
+      <button type="button" class="portfolio__view-toggle" id="portfolioViewToggle" aria-pressed="false">
+        This table is too messy
+      </button>
+
+      <div class="portfolio__table" id="portfolioTableView">
+        <img src="../assets/images/table-v4.png" alt="" />
+
+        <nav class="portfolio__categories" aria-label="Portfolio categories">
+
+          <a href="portfolio-social.html" class="category-item category-item--left" id="cat-social">
+            <span class="category-item__visual">
+              <!-- HEVC/hvc1 (.mov) zuerst für Safari (kann kein Alpha-WebM),
+                   danach VP9 (.webm) für Chrome/Firefox — gleiches Prinzip
+                   wie beim *nnika Logo auf der Home-Seite.
+                   poster = PNG-Standbild, falls Video (noch) nicht lädt -->
+              <video autoplay muted loop playsinline poster="../assets/images/portfolio_social.png">
+                <source src="../assets/images/portfolio_social.mov" type="video/mp4; codecs=hvc1">
+                <source src="../assets/images/portfolio_social.webm" type="video/webm">
+              </video>
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Social Content</span>
+          </a>
+
+          <a href="portfolio-motion.html" class="category-item category-item--left" id="cat-motion">
+            <span class="category-item__visual">
+              <img src="../assets/images/portfolio_motion.png" alt="Motion Design">
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Motion Graphics</span>
+          </a>
+
+          <a href="portfolio-web.html" class="category-item category-item--right" id="cat-web">
+            <span class="category-item__visual">
+              <img src="../assets/images/portfolio_web-content.png" alt="Web Content">
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Web Editorial</span>
+          </a>
+
+          <a href="portfolio-video.html" class="category-item category-item--right" id="cat-video">
+            <span class="category-item__visual">
+              <img src="../assets/images/portfolio_video.png" alt="Video">
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Videography</span>
+          </a>
+
+          <a href="portfolio-photo.html" class="category-item category-item--right" id="cat-photo">
+            <span class="category-item__visual">
+              <img src="../assets/images/portfolio_photography.png" alt="Photography">
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Photography</span>
+          </a>
+
+          <a href="portfolio-snow.html" class="category-item category-item--left" id="cat-snow">
+            <span class="category-item__visual">
+              <img src="../assets/images/portfolio_snowsport.png" alt="Snowsport">
+            </span>
+            <span class="category-item__hotspot"></span>
+            <span class="category-item__title">Snowsport</span>
+          </a>
+
+        </nav>
+
+        <!-- DEKO-OBJEKTE — füllen den Tisch, nicht klickbar, keine Kategorie. -->
+        <div class="portfolio__props" aria-hidden="true">
+          <div class="table-prop" style="--prop-top:42%; --prop-left:32%; --prop-rot:145deg; --prop-delay:0.85s; --prop-w:6.3cqw; --prop-z:5;">
+            <img src="../assets/portfolio/extra-pen-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:13%; --prop-left:82%; --prop-rot:170deg; --prop-delay:0.55s; --prop-w:6.9cqw; --prop-z:5;">
+            <img src="../assets/portfolio/extra-pen2-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:33%; --prop-left:45%; --prop-rot:10deg; --prop-delay:0.73s; --prop-w:15.3cqw; --prop-z:5;">
+            <img src="../assets/portfolio/extra-coffee-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:35%; --prop-left:58%; --prop-rot:12deg; --prop-delay:0.79s; --prop-w:13.1cqw; --prop-z:5;">
+            <img src="../assets/portfolio/extra-headphones-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:61%; --prop-left:68%; --prop-rot:-87deg; --prop-delay:0.97s; --prop-w:4cqw; --prop-z:5;">
+            <img src="../assets/portfolio/extra-pen3-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:87%; --prop-left:75%; --prop-rot:-92deg; --prop-delay:1.09s; --prop-w:14.3cqw;">
+            <img src="../assets/portfolio/extra-journal2-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:66%; --prop-left:26%; --prop-rot:-20deg; --prop-delay:1.03s; --prop-w:13.8cqw;">
+            <img src="../assets/portfolio/extra-tea_mug-obj.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:20%; --prop-left:33%; --prop-rot:80deg; --prop-delay:0.67s; --prop-w:26.9cqw;">
+            <img src="../assets/portfolio/extra-folder-paper.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:17%; --prop-left:70%; --prop-rot:95deg; --prop-delay:0.61s; --prop-w:23.1cqw;">
+            <img src="../assets/portfolio/extra-proof-paper.png" alt="">
+          </div>
+          <div class="table-prop" style="--prop-top:44%; --prop-left:30%; --prop-rot:72deg; --prop-delay:0.91s; --prop-w:23.8cqw;">
+            <img src="../assets/portfolio/extra-rotterdam-paper.png" alt="">
+          </div>
+        </div>
+      </div>
+
+      <!-- Einfache Liste als Alternative zum Tisch — für alle, die
+           keine Lust auf die Objekt-Suche haben, oder sie z.B. per
+           Tastatur/Screenreader nicht gut nutzen können -->
+      <ul class="portfolio__simple-list" id="portfolioSimpleList" hidden>
+        <li><a href="portfolio-social.html">Social Content</a></li>
+        <li><a href="portfolio-motion.html">Motion Graphics</a></li>
+        <li><a href="portfolio-web.html">Web Editorial</a></li>
+        <li><a href="portfolio-video.html">Videography</a></li>
+        <li><a href="portfolio-photo.html">Photography</a></li>
+        <li><a href="portfolio-snow.html">Snowsport</a></li>
+      </ul>
+
+    </div>
+  </main>
+
+  <!-- Back to Home Button -->
+  <div class="portfolio__back">
+    <a href="../index.html" class="portfolio__back-btn">&lt; Back to Home</a>
+  </div>
+
+  <footer class="site-footer">
+    <div>
+      <div class="site-footer__brand-row">
+        <a href="../index.html" class="site-footer__logo" aria-label="*nnika — back to home">
+          <span class="site-footer__icon site-footer__icon--k"></span>
+        </a>
+        <ul class="site-footer__social">
+          <li>
+            <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
+              <span class="site-footer__icon site-footer__icon--instagram"></span>
+            </a>
+          </li>
+          <li>
+            <a href="https://ch.linkedin.com/in/annikaveclani" target="_blank" rel="noopener" aria-label="LinkedIn">
+              <span class="site-footer__icon site-footer__icon--linkedin"></span>
+            </a>
+          </li>
+        </ul>
+      </div>
+      <div class="site-footer__middle">
+        <p class="site-footer__bio">Annika Veclani is a multimedia producer based in the Engadin, St. Moritz. Specialising in video production, web editorial, social content and motion design, with a focus on lifestyle and the Swiss Alps.</p>
+      </div>
+    </div>
+    <div class="site-footer__links">
+      <a href="mailto:hi@nnika.ch" class="site-footer__link--email">hi@nnika.ch</a>
+      <div class="site-footer__legal-links">
+        <a href="imprint.html" class="site-footer__link">Imprint</a>
+        <span class="site-footer__divider"> | </span>
+        <a href="privacy.html" class="site-footer__link">Privacy Policy</a>
+      </div>
+    </div>
+    <span class="site-footer__copy">© 2026 Annika Veclani</span>
+  </footer>
+
+  <script src="../js/main.js"></script>
+</body>
+</html>
