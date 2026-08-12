@@ -7,7 +7,6 @@
 
 /* ------------------------------------------------------------
    PAGE BACKGROUND
-   Butter-Gelb + subtiler Grain-Overlay (SVG noise, kein Bild nötig)
 ------------------------------------------------------------ */
 .detail-page {
   min-height: 100vh;
@@ -16,7 +15,6 @@
   position: relative;
 }
 
-/* Grain Overlay über die ganze Seite */
 .detail-page::before {
   content: '';
   position: fixed;
@@ -68,8 +66,6 @@
 
 /* ------------------------------------------------------------
    PROJECT BLOCKS
-   Zickzack-Layout via Grid. .project-block--reverse tauscht
-   die Spalten-Reihenfolge.
 ------------------------------------------------------------ */
 .project-block {
   display: grid;
@@ -84,11 +80,11 @@
 }
 
 .project-block--reverse .project-collage {
-  order: 2; /* Bild rechts */
+  order: 2;
 }
 
 .project-block--reverse .project-text {
-  order: 1; /* Text links */
+  order: 1;
 }
 
 
@@ -101,7 +97,6 @@
   width: 100%;
   height: auto;
   display: block;
-  /* Leichter Schatten für Tiefe, passend zur analogen Ästhetik */
   filter: drop-shadow(6px 6px 16px rgba(0, 0, 0, 0.2));
 }
 
@@ -112,19 +107,11 @@
   filter: drop-shadow(6px 6px 16px rgba(0, 0, 0, 0.2));
 }
 
-/* --- Framed Collage (Video/Bild + Papier-Rahmen Overlay) ---
-   🔵 PLATZHALTER: paper-frame.png — analoger Rahmen-Look.
-   Rahmen liegt fix über dem Video/Bild, blockiert keine Klicks.
-
-   FIX: Video ist 2% kleiner als der Frame-Container (top/left/right/
-   bottom statt inset: 0) — so verschwindet der Rand minimal unter
-   dem Frame statt knapp rauszustehen, auch wenn das PNG selbst
-   nicht 100% exakt/symmetrisch ist. */
 .project-collage--framed {
   position: relative;
   aspect-ratio: 2474 / 1756;
-  width: 78%; /* explizites width statt max-width — verlässlicher in Kombination mit aspect-ratio */
-  margin: 0 auto 2.5rem auto; /* zentriert + Platz für den Link unterhalb */
+  width: 78%;
+  margin: 0 auto 2.5rem auto;
 }
 
 .project-collage--framed video {
@@ -135,7 +122,7 @@
   bottom: 2%;
   width: 96%;
   height: 96%;
-  object-fit: cover; /* Video wird zugeschnitten, kann nie überstehen */
+  object-fit: cover;
 }
 
 .paper-frame-overlay {
@@ -146,34 +133,15 @@
   pointer-events: none;
 }
 
-/* --- Hochformat-Variante (z.B. Motion-Graphics-Videos) ---
-   Nutzt paper-frame-p.png statt paper-frame.png (im HTML per
-   <img class="paper-frame-overlay" src="...-p.png"> gesetzt).
-   Seitenverhältnis richtet sich nach der RAHMEN-Grafik (echte
-   PNG-Masse: 1756 × 2474px) — NICHT nach dem Video-Seiten-
-   verhältnis. Der Rahmen darf beim Strecken nicht verzerrt
-   werden; das Video selbst wird per object-fit:cover automatisch
-   in die passende Form reingeschnitten, auch wenn sein eigenes
-   Verhältnis (hier z.B. 1080×1350, also 4:5) leicht abweicht. */
 .project-collage--framed--portrait {
   aspect-ratio: 1756 / 2474;
 }
 
-/* --- Reel-Format-Variante (echtes Social-Media-Hochformat, 9:16) ---
-   Eigener Rahmen (paper-frame-16_9.png) statt paper-frame-p.png,
-   eigenes Seitenverhältnis passend zum tatsächlichen Reel/TikTok-
-   Export-Format. Für Social-Content-Videos, die als echte Reels
-   gedreht/exportiert wurden. */
 .project-collage--framed--reel {
   aspect-ratio: 9 / 16;
-  width: 58%; /* kleiner als die Standard-Breite (78%), nur für Reel-Videos */
+  width: 58%;
 }
 
-
-
-/* --- YouTube Collage ---
-   Responsives 16:9 iframe ohne paper-frame.
-   padding-bottom Trick hält das Seitenverhältnis. */
 .project-collage--youtube {
   position: relative;
   width: 100%;
@@ -217,7 +185,6 @@
   opacity: 0.85;
 }
 
-/* Skills — wie kleine Stempel/Tags */
 .project-skills {
   display: flex;
   flex-wrap: wrap;
@@ -234,15 +201,19 @@
   background: rgba(46, 46, 48, 0.08);
   border: 1px solid rgba(46, 46, 48, 0.15);
   padding: 0.4em 0.9em;
-  border-radius: 100px; /* Pill-Shape */
+  border-radius: 100px;
   letter-spacing: 0.01em;
 }
 
 
 /* ------------------------------------------------------------
    PROJECT WEBSITE LINK
-   Einzelner Link unter dem Projekt, oder mehrere als Gruppe
-   (z.B. SPOT Block mit 4 Sub-Brands).
+   🟡 Emoji-Pfeil-Fix: der Zeichen-Codepunkt selbst wird direkt im
+   HTML mit dem Text-Präsentations-Selector (U+FE0E) ergänzt
+   ("↗︎" statt "↗"), das erzwingt auf allen Plattformen (inkl. iOS)
+   die schlichte Text-Glyphe statt der farbigen Emoji-Variante —
+   hier in der CSS gibt's dafür nichts zu tun, reiner HTML-Fix,
+   siehe portfolio-social.html / portfolio-web.html.
 ------------------------------------------------------------ */
 .project-link {
   display: inline-block;
@@ -262,7 +233,6 @@
   opacity: 0.6;
 }
 
-/* Pending-Status: Website noch nicht live, kein Link sondern Text */
 .project-link--pending {
   border-bottom: 1.5px dashed rgba(46, 46, 48, 0.4);
   opacity: 0.55;
@@ -270,7 +240,6 @@
   cursor: default;
 }
 
-/* Mehrere Links nebeneinander (z.B. SPOT Sub-Brands) */
 .project-link-group {
   display: flex;
   flex-wrap: wrap;
@@ -282,12 +251,6 @@
   margin-top: 0;
 }
 
-/* Modifier: Link sitzt UNTER dem Video/Bild statt unter dem Text.
-   position: absolute + top: 100% setzt ihn ausserhalb des
-   Frame-Containers (der braucht margin-bottom als Platzhalter dafür).
-   Linksbündig statt zentriert — bei mehreren Links (project-link-
-   group--below) haben sie so nebeneinander Platz, statt bei
-   Zentrierung schnell auf zwei Zeilen umzubrechen. */
 .project-link--below {
   position: absolute;
   top: 100%;
@@ -306,10 +269,11 @@
 
 
 /* ------------------------------------------------------------
-   BACK TO PORTFOLIO BUTTON
-   Gleiches Design + gleiche Hover-Animation wie der Back-Button
-   auf der Portfolio-Hauptseite (.portfolio__back-btn in style.css)
-   — Graphite-Pill statt Linen-Outline, dunklerer Schatten.
+   BACK TO HOME / BACK TO PORTFOLIO BUTTON
+   Gemeinsame Klasse für ALLE "Zurück"-Buttons auf der Seite
+   (Portfolio, About, Detail-Seiten) — einheitliches Design,
+   Text jeweils "Back to home" oder "Back to Portfolio" je nach
+   Ziel, aber immer klein geschrieben ("home", nicht "Home").
 ------------------------------------------------------------ */
 .back-to-portfolio {
   display: flex;
@@ -319,32 +283,29 @@
 
 .back-to-portfolio__button {
   font-family: var(--font-main);
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--linen);
-  background: var(--graphite);
-  padding: 0.9em 2.5em;
+  background: rgba(46, 46, 48, 0.45);
+  padding: 0.6em 1.4em;
   border-radius: 100px;
   text-decoration: none;
   border: none;
   display: inline-block;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .back-to-portfolio__button:hover {
+  background: rgba(46, 46, 48, 0.7);
   transform: translateY(-2px);
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.2);
 }
 
 
 /* ------------------------------------------------------------
    SNOWSPORT PAGE — Personal Showcase Layout
-   Text (2/3) + Portrait (1/3) intro, full-width skills,
-   full-width video below.
 ------------------------------------------------------------ */
-
-/* --- Intro: Text + Portrait side by side --- */
 .snow-intro {
   display: grid;
   grid-template-columns: 2fr 1fr;
@@ -353,14 +314,15 @@
   margin-bottom: 4rem;
 }
 
+/* 🟡 gap ergänzt — bisher kein Abstand zwischen den zwei
+   Textabsätzen (die Mobile-Portrait-Einschub-Logik sass mit
+   dazwischen, aber der reine Text-Abstand fehlte) */
 .snow-intro__text {
   display: flex;
   flex-direction: column;
+  gap: 1.25rem;
 }
 
-/* Portrait — kleiner Frame, fixes Seitenverhältnis fürs Foto.
-   Stärkerer Schatten am ganzen Rahmen (Foto + Frame zusammen),
-   damit er sich klarer vom Butter-Gelb-Hintergrund abhebt. */
 .snow-intro__portrait {
   aspect-ratio: 3 / 4;
   filter: drop-shadow(10px 10px 24px rgba(0, 0, 0, 0.35));
@@ -377,14 +339,11 @@
   object-fit: cover;
 }
 
-/* Mobile-Duplikat des Portraits (zwischen den zwei Textabsätzen) —
-   auf Desktop unsichtbar, siehe Media Query unten */
 .snow-intro__portrait--mobile {
   display: none;
 }
 
 
-/* --- Skills: volle Breite, mehr Tags, etwas mehr Abstand --- */
 .snow-skills {
   margin-bottom: 4rem;
   gap: 0.7rem;
@@ -395,10 +354,6 @@
 }
 
 
-/* --- Video: volle Breite, echtes 16:9-Querformat.
-   Eigener, stärkerer Schatten (die generische .project-collage
-   video Regel griff hier nicht, da die Basis-Klasse .project-
-   collage auf diesem Element fehlt). */
 .snow-video {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -407,7 +362,6 @@
 }
 
 
-/* --- Responsive: Intro stapelt sich auf schmalen Screens --- */
 @media (max-width: 900px) {
   .snow-intro {
     grid-template-columns: 1fr;
@@ -415,19 +369,21 @@
 }
 
 @media (max-width: 768px) {
-  /* Video: 4:3 Querformat auf Mobile (statt 16:9) — näher am
-     16:9-Original als 5:4, dadurch bleibt mehr vom Bild sichtbar */
   .snow-video {
     aspect-ratio: 4 / 3;
   }
 
-  /* Desktop-Portrait (neben dem Text) ausblenden, Mobile-Version
-     (zwischen den Textabsätzen) stattdessen zeigen — kleiner,
-     5:4 Querformat, oberer Bildausschnitt statt Mitte */
   .snow-intro__portrait:not(.snow-intro__portrait--mobile) {
     display: none;
   }
 
+  /* 🟡 FIX: position:relative fehlte hier komplett — dadurch
+     positionierten sich Bild + Papier-Rahmen (beide position:
+     absolute) relativ zum falschen, weiter aussenliegenden
+     Element statt relativ zu diesem Container. Ergebnis: Bild
+     lief teils über den vorgesehenen Rahmen hinaus, wodurch der
+     drop-shadow-Filter eine verzerrte/"abgeschnittene" Kontur
+     nachzeichnete. Genau der gemeldete Bug auf Mobile. */
   .snow-intro__portrait--mobile {
     display: block;
     position: relative;
@@ -445,9 +401,7 @@
 
 
 /* ------------------------------------------------------------
-   RESPONSIVE FALLBACK (Vorbereitung für später)
-   Bei sehr schmalen Screens stapeln statt zwei Spalten.
-   Wird im finalen Mobile-Pass weiter ausgebaut.
+   RESPONSIVE FALLBACK
 ------------------------------------------------------------ */
 @media (max-width: 900px) {
   .project-block,
@@ -463,20 +417,12 @@
 }
 
 @media (max-width: 768px) {
-  /* Einzel-Link: NUR zentrieren, KEINE volle Breite — sonst würde
-     die eigene border-bottom-Unterstreichung (die eigentlich nur
-     textbreit sein soll) über den ganzen Screen gezogen, weil sie
-     am selben <a>-Element hängt wie die Positionierung */
   .project-link--below {
     left: 50%;
     transform: translateX(-50%);
     margin-top: 1.8rem;
   }
 
-  /* Gruppe (mehrere Links, z.B. El Tony): volle Breite + zentriert
-     ist hier unproblematisch, weil width:100vw auf dem umgebenden
-     <div> sitzt — die einzelnen Links darin behalten ihre eigene,
-     textbreite Unterstreichung */
   .project-link-group--below {
     left: 50%;
     transform: translateX(-50%);
@@ -487,16 +433,10 @@
     margin-top: 1.8rem;
   }
 
-  /* mehr reservierter Platz unter dem Frame, damit die Links
-     nicht mit dem Titel darunter kollidieren */
   .project-collage--framed {
     margin-bottom: 3.5rem;
   }
 
-  /* Links wandern auf Mobile hinter Titel/Text/Tags, statt direkt
-     unters Video — Original (im Video-Frame verschachtelt)
-     ausblenden, stattdessen die Kopie im Text-Block zeigen (siehe
-     .project-link-mobile, liegt am Ende von .project-text im HTML) */
   .project-collage--framed .project-link--below,
   .project-collage--framed .project-link-group--below {
     display: none;
@@ -515,8 +455,6 @@
 }
 
 @media (min-width: 769px) {
-  /* Desktop: die Mobile-Kopie im Text-Block ausblenden, Original
-     unter dem Video bleibt wie gehabt sichtbar */
   .project-link-mobile {
     display: none;
   }
@@ -527,7 +465,7 @@
    LEGAL PAGE — Imprint + Privacy Policy
 ------------------------------------------------------------ */
 .legal-main {
-  max-width: 700px; /* schmaler als normale Detail-Seiten */
+  max-width: 700px;
 }
 
 .legal-section {
@@ -576,17 +514,7 @@
 
 
 /* ------------------------------------------------------------
-   FADE-IN — Portfolio-Detailseiten (Social Content, Motion,
-   Web Editorial, Videography, Photography, Snowsport)
-   Gescoped über .portfolio-subpage (Body-Klasse) — betrifft NICHT
-   Imprint/Privacy/Polaroids, die ebenfalls .detail-page nutzen,
-   aber ihre eigene Fade-In-Logik haben.
-   ------------------------------------------------------------
-   Header + Intro faden beim Laden ein (leicht gestaffelt).
-   Jeder .project-block fadet erst ein, sobald er beim Scrollen
-   ins Blickfeld kommt (via IntersectionObserver in main.js) —
-   bei einer so langen Seite mit vielen Projekt-Blöcken bringt ein
-   reiner Lade-Fade sonst nichts für die Blöcke weiter unten.
+   FADE-IN — Portfolio-Detailseiten
 ------------------------------------------------------------ */
 @keyframes detailFadeInUp {
   from { opacity: 0; transform: translateY(14px); }

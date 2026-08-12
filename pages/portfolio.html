@@ -49,24 +49,24 @@
     <div class="portfolio__stage">
 
       <button type="button" class="portfolio__view-toggle" id="portfolioViewToggle" aria-pressed="false">
-        This table is too messy
+        this table is too messy
       </button>
 
       <div class="portfolio__table" id="portfolioTableView">
-        <img src="../assets/images/table-v4.png" alt="" />
+        <!-- 🟡 TEST: table-v4.webp statt table-v4.png — deutlich
+             kleiner (234 KB statt 2.2 MB), Live-Check ob Holzstruktur-
+             Qualität noch ausreicht. Falls nicht: zurück auf .png,
+             einfach hier den Dateinamen tauschen. -->
+        <img src="../assets/images/table-v4.webp" alt="" />
 
         <nav class="portfolio__categories" aria-label="Portfolio categories">
 
           <a href="portfolio-social.html" class="category-item category-item--left" id="cat-social">
             <span class="category-item__visual">
-              <!-- HEVC/hvc1 (.mov) zuerst für Safari (kann kein Alpha-WebM),
-                   danach VP9 (.webm) für Chrome/Firefox — gleiches Prinzip
-                   wie beim *nnika Logo auf der Home-Seite.
-                   poster = PNG-Standbild, falls Video (noch) nicht lädt -->
-              <video autoplay muted loop playsinline poster="../assets/images/portfolio_social.png">
-                <source src="../assets/images/portfolio_social.mov" type="video/mp4; codecs=hvc1">
-                <source src="../assets/images/portfolio_social.webm" type="video/webm">
-              </video>
+              <!-- War Video (portfolio_social.mov/.webm) — auf Wunsch
+                   durch statisches .webp-Bild ersetzt (Datei war zu
+                   gross für eine Tisch-Vorschau) -->
+              <img src="../assets/images/portfolio_social.webp" alt="Social Content">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Social Content</span>
@@ -74,7 +74,7 @@
 
           <a href="portfolio-motion.html" class="category-item category-item--left" id="cat-motion">
             <span class="category-item__visual">
-              <img src="../assets/images/portfolio_motion.png" alt="Motion Design">
+              <img src="../assets/images/portfolio_motion.webp" alt="Motion Design">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Motion Graphics</span>
@@ -82,7 +82,7 @@
 
           <a href="portfolio-web.html" class="category-item category-item--right" id="cat-web">
             <span class="category-item__visual">
-              <img src="../assets/images/portfolio_web-content.png" alt="Web Content">
+              <img src="../assets/images/portfolio_web-content.webp" alt="Web Content">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Web Editorial</span>
@@ -90,7 +90,7 @@
 
           <a href="portfolio-video.html" class="category-item category-item--right" id="cat-video">
             <span class="category-item__visual">
-              <img src="../assets/images/portfolio_video.png" alt="Video">
+              <img src="../assets/images/portfolio_video.webp" alt="Video">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Videography</span>
@@ -98,7 +98,7 @@
 
           <a href="portfolio-photo.html" class="category-item category-item--right" id="cat-photo">
             <span class="category-item__visual">
-              <img src="../assets/images/portfolio_photography.png" alt="Photography">
+              <img src="../assets/images/portfolio_photography.webp" alt="Photography">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Photography</span>
@@ -106,7 +106,7 @@
 
           <a href="portfolio-snow.html" class="category-item category-item--left" id="cat-snow">
             <span class="category-item__visual">
-              <img src="../assets/images/portfolio_snowsport.png" alt="Snowsport">
+              <img src="../assets/images/portfolio_snowsport.webp" alt="Snowsport">
             </span>
             <span class="category-item__hotspot"></span>
             <span class="category-item__title">Snowsport</span>
@@ -114,37 +114,36 @@
 
         </nav>
 
-        <!-- DEKO-OBJEKTE — füllen den Tisch, nicht klickbar, keine Kategorie. -->
+        <!-- DEKO-OBJEKTE — füllen den Tisch, nicht klickbar, keine Kategorie.
+             extra-folder-paper.webp bewusst entfernt (existiert nicht mehr,
+             war eh nirgends referenziert). -->
         <div class="portfolio__props" aria-hidden="true">
           <div class="table-prop" style="--prop-top:42%; --prop-left:32%; --prop-rot:145deg; --prop-delay:0.85s; --prop-w:6.3cqw; --prop-z:5;">
-            <img src="../assets/portfolio/extra-pen-obj.png" alt="">
+            <img src="../assets/portfolio/extra-pen-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:13%; --prop-left:82%; --prop-rot:170deg; --prop-delay:0.55s; --prop-w:6.9cqw; --prop-z:5;">
-            <img src="../assets/portfolio/extra-pen2-obj.png" alt="">
+            <img src="../assets/portfolio/extra-pen2-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:33%; --prop-left:45%; --prop-rot:10deg; --prop-delay:0.73s; --prop-w:15.3cqw; --prop-z:5;">
-            <img src="../assets/portfolio/extra-coffee-obj.png" alt="">
+            <img src="../assets/portfolio/extra-coffee-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:35%; --prop-left:58%; --prop-rot:12deg; --prop-delay:0.79s; --prop-w:13.1cqw; --prop-z:5;">
-            <img src="../assets/portfolio/extra-headphones-obj.png" alt="">
+            <img src="../assets/portfolio/extra-headphones-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:61%; --prop-left:68%; --prop-rot:-87deg; --prop-delay:0.97s; --prop-w:4cqw; --prop-z:5;">
-            <img src="../assets/portfolio/extra-pen3-obj.png" alt="">
+            <img src="../assets/portfolio/extra-pen3-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:87%; --prop-left:75%; --prop-rot:-92deg; --prop-delay:1.09s; --prop-w:14.3cqw;">
-            <img src="../assets/portfolio/extra-journal2-obj.png" alt="">
+            <img src="../assets/portfolio/extra-journal2-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:66%; --prop-left:26%; --prop-rot:-20deg; --prop-delay:1.03s; --prop-w:13.8cqw;">
-            <img src="../assets/portfolio/extra-tea_mug-obj.png" alt="">
-          </div>
-          <div class="table-prop" style="--prop-top:20%; --prop-left:33%; --prop-rot:80deg; --prop-delay:0.67s; --prop-w:26.9cqw;">
-            <img src="../assets/portfolio/extra-folder-paper.png" alt="">
+            <img src="../assets/portfolio/extra-tea_mug-obj.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:17%; --prop-left:70%; --prop-rot:95deg; --prop-delay:0.61s; --prop-w:23.1cqw;">
-            <img src="../assets/portfolio/extra-proof-paper.png" alt="">
+            <img src="../assets/portfolio/extra-proof-paper.webp" alt="">
           </div>
           <div class="table-prop" style="--prop-top:44%; --prop-left:30%; --prop-rot:72deg; --prop-delay:0.91s; --prop-w:23.8cqw;">
-            <img src="../assets/portfolio/extra-rotterdam-paper.png" alt="">
+            <img src="../assets/portfolio/extra-rotterdam-paper.webp" alt="">
           </div>
         </div>
       </div>
@@ -166,7 +165,7 @@
 
   <!-- Back to Home Button -->
   <div class="portfolio__back">
-    <a href="../index.html" class="portfolio__back-btn">&lt; Back to Home</a>
+    <a href="../index.html" class="portfolio__back-btn">&lt; back to home</a>
   </div>
 
   <footer class="site-footer">

@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Polaroids | *nnika</title>
+  <meta name="robots" content="noindex" />
   <meta name="description" content="A personal polaroid archive from the Engadin and beyond. Scanned, restored and free to download. Because some moments deserve to last." />
   <meta name="author" content="Annika Veclani" />
   <meta property="og:title" content="Polaroids | *nnika" />
@@ -45,8 +46,28 @@
     <!-- Grid wird automatisch aus assets/polaroids/index.json geladen -->
     <div class="polaroid-grid" id="polaroidGrid"></div>
 
+    <!-- Load More: erst nach Passwort-Eingabe sichtbar (siehe
+         polaroids.js) — Back to home bleibt immer sichtbar -->
     <div class="polaroid-load-more">
-      <button class="polaroid-load-more__btn" id="loadMoreBtn" style="display:none;">Load more</button>
+      <button class="polaroid-load-more__btn" id="loadMoreBtn" style="display:none;">load more...</button>
+
+      <!-- Passwort-Gate — ersetzt den Load-More-Button, bis das
+           richtige Passwort eingegeben wurde. Wird per JS komplett
+           ausgeblendet (display:none), falls es gar keine weiteren
+           (gesperrten) Polaroids gibt. -->
+      <form class="polaroid-password-gate" id="polaroidPasswordGate">
+        <input
+          type="password"
+          id="polaroidPasswordInput"
+          class="polaroid-password-gate__input"
+          placeholder="psst, secret word?"
+          autocomplete="off"
+        />
+        <button type="submit" class="polaroid-password-gate__submit">unlock</button>
+        <span class="polaroid-password-gate__error" id="polaroidPasswordError" hidden>Wrong password</span>
+      </form>
+
+      <a href="../index.html" class="polaroid-load-more__home">&lt; back to home</a>
     </div>
 
     <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt) -->
@@ -95,6 +116,7 @@
     <span class="site-footer__copy">© 2026 Annika Veclani</span>
   </footer>
 
+  <script src="../js/main.js"></script>
   <script src="../js/polaroids.js" defer></script>
 </body>
 </html>

@@ -73,6 +73,35 @@
 
 
 /* ------------------------------------------------------------
+   HOVER-HINWEIS (Desktop) — Pendant zu .photo-mobile-hint
+   Gleiche Optik: schlichter Text statt Button-Look, gedämpfte
+   Farbe, kursiv, gestrichelte Unterstreichung. Auf Desktop immer
+   sichtbar (Kamera-übergreifend, kein Tab-Wechsel-Text nötig),
+   auf Mobile ausgeblendet — dort übernimmt .photo-mobile-hint
+   mit dynamischem, tab-abhängigem Text.
+------------------------------------------------------------ */
+.photo-desktop-hint {
+  display: block;
+  font-family: var(--font-main);
+  font-size: 0.8rem;
+  font-weight: 500;
+  font-style: italic;
+  color: var(--graphite);
+  opacity: 0.55;
+  border-bottom: 1.5px dashed rgba(46, 46, 48, 0.4);
+  padding-bottom: 2px;
+  width: fit-content;
+  margin: 0 0 1.5rem;
+}
+
+@media (max-width: 768px) {
+  .photo-desktop-hint {
+    display: none;
+  }
+}
+
+
+/* ------------------------------------------------------------
    PHOTO GRID (aktuell ungenutzt, da iPhone-Tab entfernt wurde —
    bewusst NICHT gelöscht, falls iPhone-Fotos später wieder
    dazukommen sollen, siehe Chat)
@@ -224,6 +253,17 @@
    Titel pro Bild-Stapel, unsichtbar in der Übersicht. Erscheint
    nur bei Hover (= während des Shuffle-Loops) oben links im
    Bild, im Look eines geprägten Dymo-Etiketten-Streifens.
+
+   🟡 FIX (Mobile-Shuffle-Bug): die :hover-Regel steckt jetzt in
+   @media (hover: hover) — vorher lief sie ungeschützt, wodurch
+   iOS Safari beim ersten Tap nur den :hover-Zustand simuliert hat
+   (Etikett erscheint), OHNE das eigentliche click-Event auszulösen
+   — erst ein ZWEITER Tap auf dasselbe Element hätte den Klick
+   gefeuert. Das war die eigentliche Ursache, warum auf Mobile nur
+   der Titel erschien, aber kein Shuffle startete. Ohne anwendbare
+   :hover-Regel überspringt iOS diese "Simulations-Runde" komplett,
+   der erste Tap feuert jetzt direkt den click-Handler in
+   photo-filter.js.
 ------------------------------------------------------------ */
 .photo-trip-card__tag {
   position: absolute;
@@ -250,8 +290,10 @@
   pointer-events: none;
 }
 
-.photo-trip-card:hover .photo-trip-card__tag {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .photo-trip-card:hover .photo-trip-card__tag {
+    opacity: 1;
+  }
 }
 
 
@@ -340,8 +382,10 @@
   display: block;
 }
 
-.photo-trip-card:hover img {
-  transform: scale(1.03);
+@media (hover: hover) and (pointer: fine) {
+  .photo-trip-card:hover img {
+    transform: scale(1.03);
+  }
 }
 
 

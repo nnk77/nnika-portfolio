@@ -89,115 +89,6 @@
 
 
 /* ------------------------------------------------------------
-   PHOTO FILTER — Photography Seite
-   Läuft nur wenn Filter-Buttons auf der Seite vorhanden sind.
-   Auf allen anderen Seiten passiert nichts.
------------------------------------------------------------- */
-const filterButtons = document.querySelectorAll('.photo-filter-btn');
-const photoItems = document.querySelectorAll('.photo-item');
-
-if (filterButtons.length > 0) {
-  filterButtons.forEach(button => {
-    button.addEventListener('click', () => {
-      const selectedCamera = button.dataset.filter;
-
-      filterButtons.forEach(btn => btn.classList.remove('active'));
-      button.classList.add('active');
-
-      photoItems.forEach(item => {
-        if (!item.classList.contains('hidden')) {
-          item.classList.add('fading');
-        }
-      });
-
-      setTimeout(() => {
-        photoItems.forEach(item => {
-          if (item.dataset.camera === selectedCamera) {
-            item.classList.remove('hidden');
-            requestAnimationFrame(() => {
-              requestAnimationFrame(() => {
-                item.classList.remove('fading');
-              });
-            });
-          } else {
-            item.classList.add('hidden');
-            item.classList.remove('fading');
-          }
-        });
-      }, 280);
-    });
-  });
-}
-
-
-/* ------------------------------------------------------------
-   POLAROID LIGHTBOX + LOAD MORE — Polaroids Seite
-   Läuft nur wenn Polaroid-Elemente auf der Seite vorhanden sind.
-   Auf allen anderen Seiten passiert nichts.
------------------------------------------------------------- */
-const lightbox      = document.getElementById('polaroidLightbox');
-
-if (lightbox) {
-  const lightboxImg   = document.getElementById('lightboxImg');
-  const lightboxDate  = document.getElementById('lightboxDate');
-  const lightboxCam   = document.getElementById('lightboxCamera');
-  const lightboxLoc   = document.getElementById('lightboxLocation');
-  const lightboxDl    = document.getElementById('lightboxDownload');
-  const lightboxClose = document.getElementById('lightboxClose');
-  const lightboxBg    = document.getElementById('lightboxBackdrop');
-  const loadMoreBtn   = document.getElementById('loadMoreBtn');
-
-  function openLightbox(item) {
-    const src      = item.dataset.src;
-    const date     = item.dataset.date;
-    const camera   = item.dataset.camera;
-    const location = item.dataset.location;
-
-    lightboxImg.src              = src;
-    lightboxImg.alt              = `Polaroid — ${location}, ${date}`;
-    lightboxDate.textContent     = date;
-    lightboxCam.textContent      = camera;
-    lightboxLoc.textContent      = location;
-    lightboxDl.href              = src;
-    lightboxDl.download          = `nnika-polaroid-${date.replace(/\s/g, '-').toLowerCase()}.png`;
-
-    lightbox.classList.add('active');
-    lightbox.setAttribute('aria-hidden', 'false');
-    document.body.style.overflow = 'hidden';
-  }
-
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    lightbox.setAttribute('aria-hidden', 'true');
-    document.body.style.overflow = '';
-  }
-
-  // Klick auf Polaroid-Items
-  document.querySelectorAll('.polaroid-item').forEach(item => {
-    item.addEventListener('click', () => openLightbox(item));
-  });
-
-  lightboxClose.addEventListener('click', closeLightbox);
-  lightboxBg.addEventListener('click', closeLightbox);
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape') closeLightbox();
-  });
-
-  // Load More
-  if (loadMoreBtn) {
-    const hiddenPolaroids = () => document.querySelectorAll('.polaroid-item.hidden');
-
-    loadMoreBtn.addEventListener('click', () => {
-      hiddenPolaroids().forEach(item => item.classList.remove('hidden'));
-      if (hiddenPolaroids().length === 0) {
-        loadMoreBtn.classList.add('hidden');
-      }
-    });
-  }
-}
-
-
-/* ------------------------------------------------------------
    PORTFOLIO: Tisch ↔ einfache Liste umschalten
    Läuft nur, wenn die Elemente vorhanden sind (nur portfolio.html).
    Auf allen anderen Seiten passiert nichts.
@@ -242,10 +133,10 @@ if (portfolioToggle && portfolioTableView && portfolioSimpleList) {
 
     if (listCurrentlyShown) {
       // zurück zum Tisch
-      switchPortfolioView(portfolioSimpleList, portfolioTableView, 'This table is too messy', 'false');
+      switchPortfolioView(portfolioSimpleList, portfolioTableView, 'this table is too messy', 'false');
     } else {
       // zur einfachen Liste wechseln
-      switchPortfolioView(portfolioTableView, portfolioSimpleList, 'Go back to messy table', 'true');
+      switchPortfolioView(portfolioTableView, portfolioSimpleList, 'go back to messy table', 'true');
     }
   });
 }
@@ -285,83 +176,31 @@ if (projectBlocks.length > 0) {
 }
 
 
-console.log("*nnika — ready.");
-
-
 /* ------------------------------------------------------------
-   CUSTOM CURSOR — Stern
-   Läuft nur auf Geräten mit echter Maus (gleiche Media-Query-
-   Bedingung wie in style.css, damit hier kein totes Element
-   auf Touch-Geräten erzeugt wird). Das Element folgt der Maus
-   per requestAnimationFrame — glatter als direktes Setzen bei
-   jedem einzelnen mousemove-Event.
+   VIDEO-AUTOPLAY-FALLBACK
+   Safari blockiert Autoplay in manchen Fällen selbst bei
+   korrektem muted+playsinline+autoplay-Setup — abhängig von einer
+   GERÄTE-/BROWSER-EINSTELLUNG (Safari-Einstellungen → Autoplay,
+   oder pro Website über das "aA"-Symbol in der Adressleiste),
+   nicht vom Code selbst. Dieser Fallback versucht trotzdem aktiv
+   .play() auf jedes Video aufzurufen (inkl. erneutem Setzen von
+   .muted, da manche Safari-Versionen das Attribut ignorieren,
+   wenn es nur im HTML steht) — behebt NICHT den Fall, in dem die
+   Geräte-Einstellung Autoplay komplett blockiert, hilft aber bei
+   allen anderen Fällen, in denen der Browser aus anderen Gründen
+   zögert (z. B. sehr langsames erstes Laden).
 ------------------------------------------------------------ */
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  const cursorEl = document.createElement('div');
-  cursorEl.className = 'custom-cursor';
-  cursorEl.innerHTML = `
-    <span class="custom-cursor__outline"></span>
-    <span class="custom-cursor__fill"></span>
-  `;
-  document.body.appendChild(cursorEl);
-
-  const cursorFill = cursorEl.querySelector('.custom-cursor__fill');
-
-  // Farben aus den CSS-Variablen lesen, statt Hex-Codes hier zu
-  // duplizieren — bleibt automatisch synchron mit der Palette
-  // in style.css, falls die sich mal ändert.
-  const rootStyles = getComputedStyle(document.documentElement);
-  const CURSOR_LIGHT = rootStyles.getPropertyValue('--butter').trim();
-  const CURSOR_DARK  = rootStyles.getPropertyValue('--graphite').trim();
-
-  // Seiten-Standardfarbe: Home hat meist dunklen Foto-/Video-
-  // Hintergrund → Butter. Alle anderen Seiten sind meist hell
-  // (Linen) → Graphite. Bei Bedarf hier weitere body-Klassen
-  // ergänzen, falls später Seiten mit abweichendem Hintergrund
-  // dazukommen.
-  function defaultCursorColor() {
-    return document.body.classList.contains('home') ? CURSOR_LIGHT : CURSOR_DARK;
+document.querySelectorAll('video[autoplay]').forEach((video) => {
+  video.muted = true;
+  const playPromise = video.play();
+  if (playPromise !== undefined) {
+    playPromise.catch(() => {
+      // Autoplay wurde blockiert — Video bleibt pausiert/mit
+      // Play-Button sichtbar, kein Absturz. Für den harten Fall
+      // (Geräte-Einstellung blockiert generell) siehe Chat.
+    });
   }
+});
 
-  cursorFill.style.backgroundColor = defaultCursorColor();
 
-  // Element-Override: irgendein Element im HTML bekommt einfach
-  // data-cursor="dark" oder data-cursor="light" — kein weiterer
-  // Code nötig, closest() findet auch verschachtelte Treffer
-  // (z.B. Klick auf ein <span> innerhalb eines <a data-cursor="dark">).
-  document.addEventListener('mouseover', (e) => {
-    const target = e.target.closest('[data-cursor]');
-    cursorFill.style.backgroundColor = target
-      ? (target.dataset.cursor === 'dark' ? CURSOR_DARK : CURSOR_LIGHT)
-      : defaultCursorColor();
-  });
-
-  let mouseX = 0;
-  let mouseY = 0;
-  let cursorVisible = false;
-
-  window.addEventListener('mousemove', (e) => {
-    mouseX = e.clientX;
-    mouseY = e.clientY;
-
-    if (!cursorVisible) {
-      cursorEl.style.opacity = '1';
-      cursorVisible = true;
-    }
-  });
-
-  // Cursor ausblenden, wenn die Maus das Browserfenster verlässt
-  // (z.B. Richtung Tab-Leiste) — verhindert einen "eingefrorenen"
-  // Stern am Fensterrand
-  document.addEventListener('mouseleave', () => {
-    cursorEl.style.opacity = '0';
-    cursorVisible = false;
-  });
-
-  function renderCursor() {
-    cursorEl.style.left = `${mouseX}px`;
-    cursorEl.style.top = `${mouseY}px`;
-    requestAnimationFrame(renderCursor);
-  }
-  requestAnimationFrame(renderCursor);
-}
+console.log("*nnika — ready.");

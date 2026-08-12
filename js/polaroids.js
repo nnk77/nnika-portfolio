@@ -1,9 +1,15 @@
 /* ============================================================
    *nnika Portfolio — polaroids.js
-   Lädt Polaroids aus assets/polaroids/index.json (reine Liste
-   von Dateinamen, keine Metadaten mehr).
-   Zufällige Reihenfolge bei jedem Laden.
-   Masonry Grid, Lightbox, Load More.
+   ÖFFENTLICH: eine fest ausgewählte Reihe Polaroids ist immer
+   sichtbar (PUBLIC_FILENAMES, in genau dieser Reihenfolge).
+   GESPERRT: alle übrigen Polaroids aus index.json sind erst
+   nach korrekter Passwort-Eingabe sichtbar (SHA-256-Hash-
+   Vergleich, kein Klartext-Passwort im Code — siehe
+   PASSWORD_HASH weiter unten).
+
+   🟡 Kein echter Server-seitiger Schutz — rein client-seitig,
+   reicht gegen zufällige Besucher/Google-Bildersuche, hält aber
+   niemanden ab, der technisch gezielt umgehen will (siehe Chat).
 
    ZWEI AUFLÖSUNGSSTUFEN — gleicher Dateiname in zwei Ordnern:
    - web_thumbs/   → kleine Vorschau (Grid), schnelles Laden
@@ -14,17 +20,41 @@ const ITEMS_PER_PAGE = 20;
 const THUMB_PATH     = '../assets/polaroids/web_thumbs/';
 const DOWNLOAD_PATH  = '../assets/polaroids/web_download/';
 
-let allPolaroids    = [];
+// 🟡 Fest kuratierte, immer sichtbare Auswahl — genau in dieser
+// Reihenfolge, NICHT gemischt.
+const PUBLIC_FILENAMES = [
+  'polaroid_001.jpeg',
+  'polaroid_007.jpeg',
+  'polaroid_009.jpeg',
+  'polaroid_026.jpg',
+  'polaroid_029.jpg',
+  'polaroid_060.jpg',
+  'polaroid_065.jpg',
+  'polaroid_099.jpg',
+  'polaroid_113.jpg',
+  'polaroid_140.jpg',
+];
+
+// 🟡 SHA-256-Hash des Passworts — KEIN Klartext-Passwort im Code.
+// Platzhalter, wird ersetzt sobald das echte Passwort feststeht.
+const PASSWORD_HASH = '3ba0dd9b804a0d0a41b21fcfd76939b0da1a8161941d027932e45d475d92f53b';
+
+let lockedPolaroids = []; // alle Polaroids AUSSER den öffentlichen, gemischt
 let visibleCount    = 0;
 let masonryInstance = null;
+let isUnlocked       = false;
 
-const grid        = document.getElementById('polaroidGrid');
-const loadMoreBtn = document.getElementById('loadMoreBtn');
+const grid           = document.getElementById('polaroidGrid');
+const loadMoreBtn     = document.getElementById('loadMoreBtn');
+const passwordGate     = document.getElementById('polaroidPasswordGate');
+const passwordInput    = document.getElementById('polaroidPasswordInput');
+const passwordError    = document.getElementById('polaroidPasswordError');
 
 
 /* ------------------------------------------------------------
-   Zufällige Reihenfolge (Fisher-Yates Algorithmus)
-   Jedes Mal beim Laden der Seite eine neue Reihenfolge.
+   Zufällige Reihenfolge (Fisher-Yates Algorithmus) — gilt nur
+   für die gesperrten Polaroids, die öffentliche Auswahl bleibt
+   in ihrer festen Reihenfolge.
 ------------------------------------------------------------ */
 function shuffleArray(array) {
   const arr = [...array];
@@ -37,41 +67,53 @@ function shuffleArray(array) {
 
 
 /* ------------------------------------------------------------
-   1. JSON laden + shufflen + Grid aufbauen
-   index.json ist jetzt eine reine Liste von Dateinamen
-   (["polaroid_001.jpeg", "polaroid_002.jpg", ...]).
+   SHA-256-Hash berechnen (Web Crypto API, im Browser verfügbar
+   ohne externe Library) — für den Passwort-Vergleich.
 ------------------------------------------------------------ */
+async function sha256(text) {
+  const data = new TextEncoder().encode(text);
+  const hashBuffer = await crypto.subtle.digest('SHA-256', data);
+  const hashArray = Array.from(new Uint8Array(hashBuffer));
+  return hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
+}
+
+
+/* ------------------------------------------------------------
+   1. Öffentliche Auswahl sofort rendern, dann JSON laden für
+   den gesperrten Rest (Passwort-Gate statt direktem Anzeigen).
+------------------------------------------------------------ */
+renderItems(PUBLIC_FILENAMES, true);
+
 fetch('../assets/polaroids/index.json')
   .then(res => res.json())
   .then(data => {
-    allPolaroids = shuffleArray(data); // ← zufällige Reihenfolge
-    renderItems(0, ITEMS_PER_PAGE);
-    visibleCount = Math.min(ITEMS_PER_PAGE, allPolaroids.length);
-    if (allPolaroids.length > ITEMS_PER_PAGE) {
-      loadMoreBtn.style.display = 'inline-block';
+    // Alle Polaroids AUSSER den bereits öffentlich gezeigten
+    const remaining = data.filter(filename => !PUBLIC_FILENAMES.includes(filename));
+    lockedPolaroids = shuffleArray(remaining);
+
+    if (lockedPolaroids.length === 0) {
+      // Nichts mehr zu sperren — Passwort-Gate erst gar nicht zeigen
+      passwordGate.classList.add('hidden');
     }
+    // Passwort-Gate ist per Default sichtbar (siehe HTML) —
+    // erst nach korrekter Eingabe wird auf den normalen
+    // Load-More-Flow umgeschaltet, siehe unlockLockedPolaroids().
   })
   .catch(err => console.error('Fehler beim Laden von index.json:', err));
 
 
 /* ------------------------------------------------------------
    2. Items rendern + Masonry
-   Wichtig für die Performance: wir warten nur auf die NEUEN
-   Bilder (nicht das ganze Grid) und übergeben Masonry nur die
-   neuen Elemente via .appended() — reloadItems()+layout() auf
-   dem kompletten Grid bei jedem Load-More-Klick war der Grund
-   fürs Ruckeln, weil dabei ALLE bereits platzierten Items neu
-   eingelesen und neu positioniert wurden, nicht nur die neuen.
+   isFirstBatch: true für die initiale öffentliche Auswahl,
+   false für alles was danach (nach Passwort) nachgeladen wird —
+   steuert nur, ob der Footer-Fade-In ausgelöst wird.
 ------------------------------------------------------------ */
-function renderItems(from, to) {
-  const slice = allPolaroids.slice(from, to);
+function renderItems(filenames, isFirstBatch = false) {
   const newElements = [];
 
-  slice.forEach(filename => {
+  filenames.forEach(filename => {
     const div = document.createElement('div');
     div.className = 'polaroid-item';
-    // Dateiname ist identisch in beiden Ordnern — nur der
-    // Pfad-Präfix unterscheidet Vorschau- von Download-Qualität
     div.dataset.filename = filename;
     div.dataset.download = DOWNLOAD_PATH + filename;
 
@@ -86,7 +128,6 @@ function renderItems(from, to) {
     newElements.push(div);
   });
 
-  // Nur auf die neuen Bilder warten, nicht auf's ganze Grid
   imagesLoaded(newElements, () => {
     const isFirstLoad = !masonryInstance;
 
@@ -97,24 +138,14 @@ function renderItems(from, to) {
         gutter: 16
       });
     } else {
-      // .appended() statt reloadItems() — trägt nur die neuen
-      // Elemente ein, statt das komplette Grid neu einzulesen
       masonryInstance.appended(newElements);
       masonryInstance.layout();
     }
 
-    // sanfter Fade-In nur für die neu hinzugekommenen Karten,
-    // erst NACHDEM Masonry sie positioniert hat (sonst sieht
-    // man kurz ein Aufblitzen an der falschen Stelle)
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
         newElements.forEach(el => el.classList.add('is-visible'));
 
-        // Footer erst einblenden, wenn Masonry beim ALLERERSTEN
-        // Laden fertig positioniert hat — vorher hätte das Grid
-        // noch die "ungestylte" Höhe (Karten normal untereinander
-        // statt im Raster), wodurch der Footer kurz an falscher
-        // Stelle steht und beim Layout-Wechsel sichtbar "springt"
         if (isFirstLoad) {
           const footer = document.querySelector('.site-footer');
           if (footer) footer.classList.add('is-visible');
@@ -126,24 +157,52 @@ function renderItems(from, to) {
 
 
 /* ------------------------------------------------------------
-   3. Load More
+   3. Passwort-Prüfung
+------------------------------------------------------------ */
+passwordGate.addEventListener('submit', async (e) => {
+  e.preventDefault();
+
+  const enteredHash = await sha256(passwordInput.value);
+
+  if (enteredHash === PASSWORD_HASH) {
+    unlockLockedPolaroids();
+  } else {
+    passwordError.hidden = false;
+    passwordInput.value = '';
+    passwordInput.focus();
+  }
+});
+
+function unlockLockedPolaroids() {
+  isUnlocked = true;
+  passwordGate.classList.add('hidden');
+
+  visibleCount = Math.min(ITEMS_PER_PAGE, lockedPolaroids.length);
+  renderItems(lockedPolaroids.slice(0, visibleCount));
+
+  if (lockedPolaroids.length > visibleCount) {
+    loadMoreBtn.style.display = 'inline-block';
+  }
+}
+
+
+/* ------------------------------------------------------------
+   4. Load More — läuft nur auf den gesperrten (jetzt
+   freigeschalteten) Polaroids, die öffentliche Auswahl ist ja
+   schon komplett sichtbar.
 ------------------------------------------------------------ */
 loadMoreBtn.addEventListener('click', () => {
-  const nextCount = Math.min(visibleCount + ITEMS_PER_PAGE, allPolaroids.length);
-  renderItems(visibleCount, nextCount);
+  const nextCount = Math.min(visibleCount + ITEMS_PER_PAGE, lockedPolaroids.length);
+  renderItems(lockedPolaroids.slice(visibleCount, nextCount));
   visibleCount = nextCount;
-  if (visibleCount >= allPolaroids.length) {
+  if (visibleCount >= lockedPolaroids.length) {
     loadMoreBtn.style.display = 'none';
   }
 });
 
 
 /* ------------------------------------------------------------
-   4. Lightbox
-   Zeigt die HOCHAUFLÖSENDE Version (web_download) — beim
-   Lightbox-Öffnen ist nur noch 1 Bild aktiv statt dem ganzen
-   Grid, da darf's ruhig die bessere Qualität sein.
-   Keine Metadaten mehr (Datum/Kamera/Ort) — bewusst entfernt.
+   5. Lightbox
 ------------------------------------------------------------ */
 const lightbox      = document.getElementById('polaroidLightbox');
 const lightboxImg   = document.getElementById('lightboxImg');
@@ -152,17 +211,24 @@ const lightboxClose = document.getElementById('lightboxClose');
 const lightboxBg    = document.getElementById('lightboxBackdrop');
 
 function openLightbox(item) {
+  item.classList.add('is-clicked');
+  item.addEventListener('animationend', () => {
+    item.classList.remove('is-clicked');
+  }, { once: true });
+
   const downloadSrc = item.dataset.download;
   const filename     = item.dataset.filename;
 
-  lightboxImg.src     = downloadSrc; // hochauflösende Version für die Grossansicht
+  lightboxImg.src     = downloadSrc;
   lightboxImg.alt     = '';
   lightboxDl.href     = downloadSrc;
   lightboxDl.download = filename;
 
-  lightbox.classList.add('active');
-  lightbox.setAttribute('aria-hidden', 'false');
-  document.body.style.overflow = 'hidden';
+  window.setTimeout(() => {
+    lightbox.classList.add('active');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+  }, 120);
 }
 
 function closeLightbox() {

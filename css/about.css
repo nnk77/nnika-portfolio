@@ -196,10 +196,19 @@
 
 /* ------------------------------------------------------------
    RESPONSIVE FALLBACK
+   🟡 max-width ergänzt: Portrait wurde auf Mobile (gestapeltes
+   1-Spalten-Layout) sehr breit, da es die volle Container-Breite
+   einnahm — jetzt gedeckelt + zentriert, ähnlich wie das kleine
+   Mobile-Portrait auf der Snowsport-Seite.
 ------------------------------------------------------------ */
 @media (max-width: 900px) {
   .about-intro {
     grid-template-columns: 1fr;
+  }
+
+  .about-portrait {
+    max-width: 320px;
+    margin: 0 auto;
   }
 
   .about-timelines {

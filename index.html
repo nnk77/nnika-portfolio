@@ -18,8 +18,8 @@
   <meta property="og:site_name" content="*nnika" />
   <meta property="og:title" content="*nnika | Multimedia Producer" />
   <meta property="og:description" content="Lifestyle content rooted in the Engadin. Video, photography, editorial and social content." />
-  <meta property="og:image" content="https://nnika.ch/assets/images/opengraph.png" />
-  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image" content="https://nnika.ch/assets/images/opengraph.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -27,7 +27,7 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="*nnika | Multimedia Producer" />
   <meta name="twitter:description" content="Lifestyle content rooted in the Engadin. Video, photography, editorial and social content." />
-  <meta name="twitter:image" content="https://nnika.ch/assets/images/opengraph.png" />
+  <meta name="twitter:image" content="https://nnika.ch/assets/images/opengraph.jpg" />
 
   <link rel="stylesheet" href="css/style.css" />
 </head>
@@ -50,10 +50,8 @@
 
   <div class="home__bg-fallback" aria-hidden="true"></div>
 
-  <!-- LOGO oben links — gleiche Position wie breadcrumb__logo auf anderen Seiten
-       data-cursor="dark": Logo ist gelb, ein gelber Cursor würde
-       darüber untergehen -->
-  <div class="home__logo" aria-label="*nnika logo" data-cursor="dark">
+  <!-- LOGO oben links — gleiche Position wie breadcrumb__logo auf anderen Seiten -->
+  <div class="home__logo" aria-label="*nnika logo">
     <img src="assets/images/k-logo_yellow.png" alt="*k" />
   </div>
 
@@ -78,25 +76,18 @@
 
   <!-- NAVIGATION
        Unten links: Portfolio, Polaroids, About
-       About-Link rechts unten entfernt — ist jetzt links dabei
-       data-cursor="dark" auf <ul>: gilt automatisch für alle
-       Links darin (closest() in main.js findet den Treffer auch
-       bei Klick/Hover auf die <a> Kinder) — Nav-Text ist gelb,
-       ein gelber Cursor würde darüber untergehen -->
+       About-Link rechts unten entfernt — ist jetzt links dabei -->
   <nav class="home__nav" aria-label="Main navigation">
-    <ul class="home__nav-main" data-cursor="dark">
+    <ul class="home__nav-main">
       <li><a href="pages/portfolio.html">Portfolio</a></li>
       <li><a href="pages/polaroids.html">Polaroids</a></li>
       <li><a href="pages/about.html">About</a></li>
     </ul>
   </nav>
 
-  <!-- SOCIAL ICONS unten rechts — spiegelbildlich zur Nav unten links
-       data-cursor="dark": Icons sind gelb, gleicher Grund wie bei
-       der Nav — einfach entfernen falls hier lieber der Standard-
-       Butter-Cursor bleiben soll -->
+  <!-- SOCIAL ICONS unten rechts — spiegelbildlich zur Nav unten links -->
   <nav class="home__social" aria-label="Social links">
-    <ul class="home__social-list" data-cursor="dark">
+    <ul class="home__social-list">
       <li>
         <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener" aria-label="Instagram">
           <span class="home__social-icon home__social-icon--instagram"></span>

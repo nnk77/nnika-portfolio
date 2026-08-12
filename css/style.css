@@ -55,7 +55,12 @@ body {
 }
 
 body.home {
-  height: 100%;
+  /* Fallback für ältere Browser ohne dvh-Unterstützung */
+  height: 100vh;
+  /* dynamic viewport height — reagiert auf die ein-/ausblendende
+     Safari-Adressleiste auf iOS, im Gegensatz zu 100vh/100%, das
+     dort oben/unten graue Lücken verursachen kann */
+  height: 100dvh;
   overflow: hidden;
 }
 
@@ -65,91 +70,17 @@ img, video { display: block; max-width: 100%; }
 
 
 /* ------------------------------------------------------------
-   CUSTOM CURSOR — Stern (JS-gesteuert, manuelles Farb-Mapping)
-   Ersetzt den nativen Mauszeiger komplett durch ein maskiertes
-   Element, das per main.js der Maus folgt. Läuft nur auf
-   Geräten mit echter Maus (hover:hover + pointer:fine) —
-   auf Touch-Geräten bleibt der native Zustand unangetastet,
-   siehe Media Query unten.
-
-   Farbe wird NICHT automatisch berechnet (kein mix-blend-mode/
-   invert mehr — das ergab immer eine Misch-/Graufarbe statt
-   der echten Marken-Töne). Stattdessen bewusstes Mapping,
-   gesteuert über main.js:
-   - Seiten-Standardfarbe: Home = Butter, alle anderen Seiten
-     = Graphite (siehe defaultCursorColor() in main.js)
-   - Pro Element überschreibbar via data-cursor="dark"/"light"
-     Attribut im HTML — z.B. auf .home__nav-main a und
-     .home__logo gesetzt, weil deren eigene Farbe bereits
-     Butter/Gelb ist und ein gelber Cursor dort untergehen würde.
-
-   mask-image liefert wie beim *k Logo im Header nur die Form
-   (Alpha-Maske), background-color liefert die tatsächliche
-   Farbe — hier per JS gesetzt statt fix im CSS.
------------------------------------------------------------- */
-@media (hover: hover) and (pointer: fine) {
-  *, *::before, *::after {
-    cursor: none;
-  }
-
-  .custom-cursor {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 44px;
-    height: 44px;
-    /* -50%/-50% zentriert den Stern auf der Mausposition,
-       rotate() dreht ihn zusätzlich — Winkel hier nach Belieben
-       anpassen, kein neuer Bild-Export nötig */
-    transform: translate(-50%, -50%) rotate(-30deg);
-    pointer-events: none;
-    z-index: 9999;
-    will-change: transform;
-    opacity: 0;
-    transition: opacity 0.15s ease;
-  }
-
-  /* Weisser "Rand": zwei echte Kind-Elemente statt Pseudo-Element
-     mit negativem z-index — bei position:fixed-Eltern verhält
-     sich negatives z-index auf Pseudo-Elementen browserübergreifend
-     unzuverlässig (sinkt teils unter die ganze Seite statt nur
-     unter den eigenen Stern). Normale DOM-Reihenfolge ist robuster:
-     das später stehende Element (--fill) malt automatisch über
-     das davor stehende (--outline), ganz ohne z-index. */
-  .custom-cursor__outline,
-  .custom-cursor__fill {
-    position: absolute;
-    -webkit-mask-image: url('../assets/images/star-cursor.png');
-    mask-image: url('../assets/images/star-cursor.png');
-    -webkit-mask-size: contain;
-    mask-size: contain;
-    -webkit-mask-repeat: no-repeat;
-    mask-repeat: no-repeat;
-    -webkit-mask-position: center;
-    mask-position: center;
-  }
-
-  .custom-cursor__outline {
-    inset: -3px;
-    background-color: #fff;
-  }
-
-  .custom-cursor__fill {
-    inset: 0;
-    background-color: var(--butter);
-    transition: background-color 0.15s ease;
-  }
-}
-
-
-/* ------------------------------------------------------------
    3. HOME PAGE
 ------------------------------------------------------------ */
 .home__bg-video {
   position: fixed;
   inset: 0;
   width: 100%;
-  height: 100%;
+  /* Fallback + dvh, gleiche Logik wie bei body.home — falls der
+     Body-Fix allein die Lücke nicht komplett schliesst, greift
+     hier zusätzlich die direkte Höhen-Angabe auf dem Element selbst */
+  height: 100vh;
+  height: 100dvh;
   object-fit: cover;
   object-position: center;
   z-index: 0;
@@ -158,6 +89,8 @@ img, video { display: block; max-width: 100%; }
 .home__bg-fallback {
   position: fixed;
   inset: 0;
+  height: 100vh;
+  height: 100dvh;
   background-color: var(--graphite);
   z-index: -1;
 }
@@ -584,22 +517,23 @@ img, video { display: block; max-width: 100%; }
 
 .portfolio__back-btn {
   font-family: var(--font-main);
-  font-size: 1rem;
+  font-size: 0.85rem;
   font-weight: 700;
   color: var(--linen);
-  background: var(--graphite);
+  background: rgba(46, 46, 48, 0.45);
   border: none;
   border-radius: 100px;
-  padding: 0.9em 2.5em;
+  padding: 0.6em 1.4em;
   text-decoration: none;
   display: inline-block;
-  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.15);
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.12);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
 
 .portfolio__back-btn:hover {
+  background: rgba(46, 46, 48, 0.7);
   transform: translateY(-2px);
-  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.22);
+  box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.2);
 }
 
 @media (max-width: 768px) {
@@ -609,8 +543,8 @@ img, video { display: block; max-width: 100%; }
   }
 
   .portfolio__back-btn {
-    font-size: 0.85rem;
-    padding: 0.7em 1.8em;
+    font-size: 0.75rem;
+    padding: 0.55em 1.1em;
   }
 }
 

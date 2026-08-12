@@ -85,9 +85,6 @@
 
 /* ------------------------------------------------------------
    ÜBERGANGS-ANIMATION Tisch ↔ Liste
-   Wird von main.js über Klassen gesteuert (nicht direkt beim
-   [hidden]-Wechsel) — die alte Ansicht animiert erst raus,
-   danach kommt die neue rein, statt hartem Umschalten.
 ------------------------------------------------------------ */
 @keyframes portfolioViewOut {
   from { opacity: 1; transform: scale(1); }
@@ -121,16 +118,21 @@
   flex-shrink: 0;
 }
 
-/* --- Umschalt-Button: Tisch ↔ einfache Liste --- */
+/* --- Umschalt-Button: Tisch ↔ einfache Liste ---
+   🟡 Vorher position:absolute + top:2.5rem — lag technisch IMMER
+   über dem Tisch (nur meist über einem leeren Bereich des Fotos,
+   dadurch fiel's kaum auf). Bei bestimmten Fenstergrössen rutschte
+   der Button sichtbar über Tisch-Inhalte. Jetzt normaler
+   Dokumentfluss ÜBER dem Tisch (Button steht im HTML bereits vor
+   .portfolio__table) — kann dadurch strukturell nie mehr
+   überlappen, unabhängig von der Fenstergrösse. */
 .portfolio__view-toggle {
-  position: absolute;
-  top: 2.5rem;
-  left: 7%;
+  display: block;
+  margin: 0 auto 1.5rem 7%;
   font-family: var(--font-main);
   font-size: 0.85rem;
   font-weight: 700;
   color: var(--linen);
-  /* dezenter/transparenter statt voll deckendem Graphite */
   background: rgba(46, 46, 48, 0.45);
   border: none;
   border-radius: 100px;
@@ -138,11 +140,6 @@
   cursor: pointer;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
-  /* höher als der fixierte Header (z-index:100 in style.css) —
-     sonst blockiert dessen unsichtbarer Bereich Klicks auf den
-     Button, da der Header trotz fehlendem Inhalt an dieser Stelle
-     trotzdem den Klick abfängt */
-  z-index: 150;
 }
 
 .portfolio__view-toggle:hover {
@@ -151,14 +148,8 @@
   box-shadow: 3px 5px 12px rgba(0, 0, 0, 0.2);
 }
 
-/* --- Einfache Liste (Alternative zum Tisch) ---
-   Kein Kartendesign mehr — Text sitzt direkt auf dem Teppich und
-   wirkt wie eingestanzt/eingeprägt (Embossing), statt als separates
-   Element obenauf zu liegen. */
+/* --- Einfache Liste (Alternative zum Tisch) --- */
 .portfolio__simple-list {
-  /* garantiert unsichtbar bei [hidden], egal was die Klasse sonst
-     setzt — Browser-Default für [hidden] wird sonst von der
-     eigenen display-Regel überschrieben */
   display: none;
   list-style: none;
   padding: 3rem var(--padding-edge);
@@ -170,16 +161,11 @@
   align-items: center;
 }
 
-/* Gleiche Ausrichtung/Zentrierung wie .portfolio__intro (max-width
-   1200px, mittig) — sonst stimmen die linken Kanten nicht überein,
-   weil .portfolio__stage eine andere Breitenlogik hat (clamp) */
 .portfolio__simple-list {
   display: none;
   list-style: none;
   max-width: 1200px;
   margin: 0 auto;
-  /* mehr Abstand oben — Platz zwischen Toggle-Button und erstem
-     Listenpunkt */
   padding: 12rem var(--padding-edge) 3rem;
   text-align: center;
 }
@@ -190,7 +176,6 @@
 
 .portfolio__simple-list a {
   font-family: var(--font-main);
-  /* gleiche Optik wie die H1 (.portfolio__intro-title) */
   font-size: clamp(2.5rem, 6vw, 5rem);
   font-weight: 800;
   line-height: 1.1;
@@ -202,9 +187,6 @@
   transform-origin: center;
 }
 
-/* Gleicher, simpler Hover-Effekt wie die Home-Nav: Farbwechsel
-   + leichter Zoom + Schatten in gleicher Licht-/Schattenrichtung
-   wie der Tisch (8px, 6px) */
 .portfolio__simple-list a:hover,
 .portfolio__simple-list a:focus-visible {
   color: var(--butter);
@@ -217,16 +199,6 @@
 .portfolio__table {
   position: relative;
   width: 100%;
-  /* overflow:hidden entfernt — hat den drop-shadow des Tisch-Bilds
-     hart an der Box-Kante abgeschnitten statt natürlich ausfaden
-     zu lassen (auf Mobile besonders auffällig, da der Tisch dort
-     fast die volle Bildschirmbreite einnimmt) */
-  /* macht den Tisch zum Bezugspunkt für cqw-Einheiten weiter unten
-     (--cat-w/--prop-w) — Objekte skalieren dadurch relativ zur
-     TISCH-Breite, nicht zur Fensterbreite. Das ist der entscheidende
-     Unterschied zu vw: bleibt das Verhältnis Objekt-zu-Tisch bei
-     jeder Fenstergrösse exakt gleich, der Tisch selbst schrumpft ja
-     auch nicht 1:1 mit dem Fenster (clamp mit Ober-/Untergrenze). */
   container-type: inline-size;
   container-name: portfolio-table;
 }
@@ -239,8 +211,6 @@
   transition: filter 0.3s ease;
 }
 
-/* Tisch selbst tritt zurück, sobald ein Item gehovert wird —
-   verstärkt den Vordergrund/Hintergrund-Effekt */
 .portfolio__table:has(.category-item:hover) > img,
 .portfolio__table:has(.category-item:focus-visible) > img {
   filter: blur(3px) brightness(0.65) drop-shadow(8px 6px 20px rgba(0, 0, 0, 0.35));
@@ -249,14 +219,6 @@
 
 /* ------------------------------------------------------------
    KATEGORIE-OBJEKTE
-
-   STRUKTUR-FIX (wichtig für den Titel-Bug):
-   .category-item selbst dreht sich NICHT mehr — nur noch der
-   innere .category-item__visual-Wrapper (der das Bild/Video
-   enthält) trägt die Rotation. Der Titel sitzt als Geschwister
-   von .category-item__visual, also ausserhalb der gedrehten
-   Ebene, und positioniert sich dadurch immer echt horizontal
-   daneben — unabhängig vom Rotationswinkel des Objekts.
 ------------------------------------------------------------ */
 .portfolio__categories {
   position: absolute;
@@ -270,19 +232,11 @@
   display: block;
   cursor: pointer;
   text-decoration: none;
-  /* Standard 1, pro Item über --cat-z überschreibbar (siehe #cat-X) */
   z-index: var(--cat-z, 1);
-  /* KEINE Rotation mehr hier — siehe .category-item__visual */
   transform: translate(-50%, -50%);
-  /* Der Kasten selbst reagiert NICHT mehr auf Hover/Klick — das
-     übernimmt ausschliesslich .category-item__hotspot (kleiner,
-     zentriert). Sonst würde der transparente Rand des PNGs den
-     Hover schon auslösen, obwohl man visuell noch daneben ist. */
   pointer-events: none;
 }
 
-/* Kleinere, zentrierte Trefferfläche — nur die trigger Hover/Klick,
-   nicht der ganze (oft grösstenteils transparente) Bild-Kasten */
 .category-item__hotspot {
   position: absolute;
   top: 50%;
@@ -295,15 +249,9 @@
 
 .category-item:hover,
 .category-item:focus-visible {
-  /* über allen anderen Items + über dem Tisch-Bild */
   z-index: 20;
 }
 
-/* Die eigentliche Dreh- und Pop-In-Ebene. Timing über --cat-delay
-   pro Item (siehe #cat-X unten) — nach der aktuellen Tisch-Position
-   sortiert (oben zuerst), nicht nach der HTML-Reihenfolge, damit
-   sich die Reveal-Reihenfolge automatisch an Layout-Änderungen
-   anpasst. */
 .category-item__visual {
   display: block;
   transform: rotate(var(--cat-rot, 0deg));
@@ -319,18 +267,12 @@
   100% { opacity: 1; transform: rotate(var(--cat-rot, 0deg)) scale(1); }
 }
 
-/* Grösse PRO ITEM steuerbar über --cat-w (siehe #cat-X Regeln
-   unten) — feste Pixel-Werte, kein vw mehr. */
 .category-item img,
 .category-item video {
   width: var(--cat-w, 21cqw);
-  /* überschreibt die globale "img, video { max-width: 100% }"
-     Reset-Regel aus style.css — sonst kann --cat-w bei grossen
-     Werten wieder eingefangen/begrenzt werden */
   max-width: none;
   height: auto;
   display: block;
-  /* gleiche Licht-/Schattenrichtung wie der Tisch (8px, 6px) */
   filter: drop-shadow(5px 4px 12px rgba(0, 0, 0, 0.35));
   transition: transform 0.3s ease, filter 0.3s ease;
 }
@@ -343,8 +285,6 @@
   filter: drop-shadow(9px 7px 22px rgba(0, 0, 0, 0.45));
 }
 
-/* Alle ANDEREN Items dimmen/unschärfen, sobald irgendeins gehovert
-   ODER fokussiert wird — :has() erkennt das automatisch, kein JS nötig */
 .portfolio__categories:has(.category-item:hover) .category-item:not(:hover) img,
 .portfolio__categories:has(.category-item:hover) .category-item:not(:hover) video,
 .portfolio__categories:has(.category-item:focus-visible) .category-item:not(:focus-visible) img,
@@ -355,10 +295,6 @@
 
 /* ------------------------------------------------------------
    DEKO-OBJEKTE ("Füll-Elemente")
-   Position/Grösse/Rotation über Inline-CSS-Variablen DIREKT AM
-   ELEMENT in portfolio.html. --prop-z steuert Vordergrund/
-   Hintergrund (Standard 0 = liegt hinter den Kategorie-Items,
-   die auf 1 stehen).
 ------------------------------------------------------------ */
 .portfolio__props {
   position: absolute;
@@ -388,19 +324,14 @@
   width: var(--prop-w, 7.7cqw);
   max-width: none;
   height: auto;
-  /* gleiche Licht-/Schattenrichtung wie der Tisch, nur dezenter
-     für die kleineren Deko-Objekte */
   filter: drop-shadow(4px 3px 10px rgba(0, 0, 0, 0.3));
 }
 
-/* Deko-Objekte dimmen/unschärfen ebenfalls, sobald ein
-   Kategorie-Item gehovert wird */
 .portfolio__table:has(.category-item:hover) .table-prop,
 .portfolio__table:has(.category-item:focus-visible) .table-prop {
   filter: blur(2px) brightness(0.55);
 }
 
-/* Text-Label Platzhalter */
 .category-label {
   background: var(--linen);
   color: var(--graphite);
@@ -450,8 +381,6 @@
   opacity: 1;
 }
 
-/* sichtbarer Fokus-Ring für Tastatur-Nutzer — vorher gab's dafür
-   gar keinen visuellen Hinweis, welches Item gerade ausgewählt ist */
 .category-item:focus-visible img,
 .category-item:focus-visible video {
   outline: 3px solid var(--butter);
@@ -460,12 +389,17 @@
 
 /* ------------------------------------------------------------
    POSITION, ROTATION & GRÖSSE PRO KATEGORIE
+   🟡 --cat-w bei Social deutlich reduziert (32.3cqw → 20cqw) —
+   das neue portfolio_social.webp hat offenbar mehr eigenen
+   Leerraum/anderes Seitenverhältnis als die anderen PNGs und
+   wirkte dadurch bei gleicher cqw-Breite spürbar grösser als
+   der Rest. Bei Bedarf hier weiter fein justieren.
 ------------------------------------------------------------ */
 #cat-social {
   --cat-top: 20%;
   --cat-left: 30%;
   --cat-rot: 60deg;
-  --cat-w: 32.3cqw;
+  --cat-w: 25cqw;
   --cat-delay: 0.63s;
 }
 
@@ -555,21 +489,9 @@
 
 /* ============================================================
    MOBILE (Breakpoint 768px)
-   ------------------------------------------------------------
-   Haupt-Fix: .portfolio__stage hatte eine harte Mindestbreite von
-   700px (aus clamp(700px, 88vw, 1600px)) — auf einem ~375-430px
-   breiten Handy-Screen ist das fast doppelt so breit wie der
-   Bildschirm, der Überschuss wurde durch overflow-x:hidden einfach
-   abgeschnitten (Tisch UND Button). Da alle Objekt-Grössen (--cat-w/
-   --prop-w) bereits in cqw (Container-Query-Width, relativ zur
-   Tisch-Breite) angegeben sind, skalieren sie automatisch korrekt
-   mit, sobald der Tisch selbst schmaler werden darf — kein
-   Nachjustieren einzelner Objekte nötig.
 ============================================================ */
 @media (max-width: 768px) {
   .portfolio__main {
-    /* etwas weniger negativ als am Desktop (-1rem) — mehr
-       Grundabstand zum Intro-Text auf schmalen Screens */
     margin-top: -0.3rem;
   }
 
@@ -578,19 +500,9 @@
   }
 
   .portfolio__view-toggle {
-    /* weniger negativ als vorher (-3.2rem) — mehr Abstand zum
-       Intro-Text oben, sitzt aber weiterhin über dem Tisch statt
-       drauf */
-    top: -1.8rem;
-    left: 50%;
-    right: auto;
-    transform: translateX(-50%);
+    margin: 0 auto 1rem auto;
     font-size: 0.75rem;
     padding: 0.55em 1.1em;
-  }
-
-  .portfolio__view-toggle:hover {
-    transform: translateX(-50%) translateY(-2px);
   }
 
   .portfolio__simple-list a {
@@ -605,15 +517,10 @@
     padding: 4rem var(--padding-edge) 1.5rem;
   }
 
-  /* Butter-gelber "Sticker"-Rand um die 6 Kategorie-Objekte —
+  /* Butter-gelber "Sticker"-Rand um die Kategorie-Objekte —
      Signal für "klickbar", da Hover auf Touch ja nicht existiert.
-     Läuft über mehrere gestapelte drop-shadow()-Filter statt
-     box-shadow, weil drop-shadow der tatsächlichen PNG-Silhouette
-     folgt, nicht dem rechteckigen Bild-Kasten. Der letzte
-     drop-shadow im Stapel wirft einen leichten Schatten um die
-     GESAMTE Silhouette inkl. Rand (nicht nur ums nackte PNG),
-     weil gestapelte Filter nacheinander auf das bisherige
-     Zwischenergebnis wirken. */
+     Gilt generisch für ALLE .category-item img (inkl. Social
+     Content, das jetzt ebenfalls ein <img> statt <video> ist). */
   .category-item img,
   .category-item video {
     filter:

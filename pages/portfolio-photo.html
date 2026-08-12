@@ -23,13 +23,6 @@
 </head>
 <body class="detail-page portfolio-subpage">
 
-  <!-- ============================================================
-    BREADCRUMB NAVIGATION
-    Gleiche Struktur wie alle anderen Portfolio-Detailseiten —
-    Kontrast/Hover läuft komplett über die globale Masking-Technik
-    in style.css (mix-blend-mode + filter:invert), kein separates
-    header-theme.js mehr nötig (existierte nie als fertige Datei).
-  ============================================================ -->
   <header class="site-header">
     <nav class="breadcrumb" aria-label="Breadcrumb">
       <a href="../index.html" class="breadcrumb__home">
@@ -45,9 +38,6 @@
 
   <main class="detail-main">
 
-    <!-- ============================================================
-      INTRO
-    ============================================================ -->
     <section class="detail-intro">
       <h1 class="detail-title">Photography</h1>
       <p class="detail-intro-text">
@@ -58,13 +48,6 @@
     </section>
 
 
-    <!-- ============================================================
-      FILTER BUTTONS
-      iPhone-Tab entfernt (🟡 bei Bedarf später wieder ergänzbar,
-      siehe Chat — CSS/JS dafür bewusst nicht gelöscht).
-      "Analogue" → "Analog" (nur sichtbarer Text, data-filter-Wert
-      bleibt "analogue" damit nichts anderes brechen kann).
-    ============================================================ -->
     <div class="photo-filters" role="group" aria-label="Filter by camera">
       <button class="photo-filter-btn active" data-filter="fujifilm">Fujifilm X100VI</button>
       <button class="photo-filter-btn" data-filter="canon">Canon IXUS 70</button>
@@ -73,9 +56,6 @@
     </div>
 
 
-    <!-- ============================================================
-      KAMERA-BESCHREIBUNG
-    ============================================================ -->
     <div class="camera-description" id="cameraDescription">
       <p class="camera-description__text active" data-description="fujifilm">My travel camera. Compact, no lens changes, always in the bag. The built-in film simulations are a bit of a contradiction for someone who loves analogue, but loading a film recipe and getting that grainy, filmy look straight out of camera is hard to argue with. Fast, fun and surprisingly versatile.</p>
       <p class="camera-description__text" data-description="analogue">No fixed camera here. Olympus, Minolta, Nikon, Kodak disposables, whatever shows up at a flea market or in someone's basement. The point is the experiment: different cameras, different film stocks, different colours, different scanning processes. Sometimes developed myself, sometimes by a lab. Always a bit of a surprise.</p>
@@ -83,179 +63,172 @@
       <p class="camera-description__text" data-description="canon">Took a while to find this one secondhand, but I knew exactly what I was looking for: that sharp, boxy design with no soft edges, and a viewfinder. 7.1 megapixels, soft tones and a grainy pixel quality that just works. Fits in a jeans pocket, a bike bag or a snowboard jacket. The grab-and-go camera for sport, day trips and behind the scenes.</p>
     </div>
 
+    <p class="photo-desktop-hint">Hover over the photos to see more</p>
+
 
     <!-- ============================================================
-      CANON TRIP GRID (Canon IXUS 70)
-      Durchgehend 3:4 → .photo-trip-grid--uniform (CSS-Grid, 4 Sp.)
+      CANON TRIP GRID (Canon IXUS 70) — nur erste 7 Stapel, Vadret
+      Pers (8.x) bewusst raus. Alle Pfade jetzt .webp.
     ============================================================ -->
     <div class="photo-trip-grid photo-trip-grid--uniform hidden" id="canonGrid">
 
       <div class="photo-camera-card">
-        <img src="../assets/images/camera_canon.png" alt="Canon IXUS 70" />
+        <img src="../assets/images/camera_canon.webp" alt="Canon IXUS 70" />
       </div>
 
       <div class="photo-trip-card"
            data-folder="alpstein"
            data-path="../assets/photography/canon/"
-           data-images="1.1_alpstein.jpg,1.2_alpstein.jpg,1.3_alpstein.jpg,1.4_alpstein.jpg,1.5_alpstein.jpg">
-        <img src="../assets/photography/canon/1.1_alpstein.jpg" alt="Alpstein" loading="lazy" />
+           data-images="1.1_alpstein.webp,1.2_alpstein.webp,1.3_alpstein.webp,1.4_alpstein.webp,1.5_alpstein.webp">
+        <img src="../assets/photography/canon/1.1_alpstein.webp" alt="Alpstein" loading="lazy" />
         <span class="photo-trip-card__tag">Alpstein</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="diavolezza"
            data-path="../assets/photography/canon/"
-           data-images="2.1_diavolezza.jpg,2.2_diavolezza.jpg,2.3_diavolezza.jpg,2.4_diavolezza.jpg,2.5_diavolezza.jpg">
-        <img src="../assets/photography/canon/2.1_diavolezza.jpg" alt="Diavolezza" loading="lazy" />
+           data-images="2.1_diavolezza.webp,2.2_diavolezza.webp,2.3_diavolezza.webp,2.4_diavolezza.webp,2.5_diavolezza.webp">
+        <img src="../assets/photography/canon/2.1_diavolezza.webp" alt="Diavolezza" loading="lazy" />
         <span class="photo-trip-card__tag">Diavolezza</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="fuerte"
            data-path="../assets/photography/canon/"
-           data-images="3.1_fuerte.jpg,3.2_fuerte.jpg,3.3_fuerte.jpg,3.4_fuerte.jpg,3.5_fuerte.jpg">
-        <img src="../assets/photography/canon/3.1_fuerte.jpg" alt="Fuerte" loading="lazy" />
+           data-images="3.1_fuerte.webp,3.2_fuerte.webp,3.3_fuerte.webp,3.4_fuerte.webp,3.5_fuerte.webp">
+        <img src="../assets/photography/canon/3.1_fuerte.webp" alt="Fuerte" loading="lazy" />
         <span class="photo-trip-card__tag">Fuerteventura</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="berlin"
            data-path="../assets/photography/canon/"
-           data-images="4.1_berlin.jpg,4.2_berlin.jpg,4.3_berlin.jpg,4.4_berlin.jpg,4.5_berlin.jpg">
-        <img src="../assets/photography/canon/4.1_berlin.jpg" alt="Berlin" loading="lazy" />
+           data-images="4.1_berlin.webp,4.2_berlin.webp,4.3_berlin.webp,4.4_berlin.webp,4.5_berlin.webp">
+        <img src="../assets/photography/canon/4.1_berlin.webp" alt="Berlin" loading="lazy" />
         <span class="photo-trip-card__tag">Berlin</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="zelten"
            data-path="../assets/photography/canon/"
-           data-images="5.1_zelten.jpg,5.2_zelten.jpg,5.3_zelten.jpg,5.4_zelten.jpg,5.5_zelten.jpg">
-        <img src="../assets/photography/canon/5.1_zelten.jpg" alt="Zelten" loading="lazy" />
+           data-images="5.1_zelten.webp,5.2_zelten.webp,5.3_zelten.webp,5.4_zelten.webp,5.5_zelten.webp">
+        <img src="../assets/photography/canon/5.1_zelten.webp" alt="Zelten" loading="lazy" />
         <span class="photo-trip-card__tag">Lej da l'Ova Cotschna</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="norwegen"
            data-path="../assets/photography/canon/"
-           data-images="6.1_norwegen.jpg,6.2_norwegen.jpg,6.3_norwegen.jpg,6.4_norwegen.jpg,6.5_norwegen.jpg">
-        <img src="../assets/photography/canon/6.1_norwegen.jpg" alt="Norwegen" loading="lazy" />
+           data-images="6.1_norwegen.webp,6.2_norwegen.webp,6.3_norwegen.webp,6.4_norwegen.webp,6.5_norwegen.webp">
+        <img src="../assets/photography/canon/6.1_norwegen.webp" alt="Norwegen" loading="lazy" />
         <span class="photo-trip-card__tag">Norway</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="fiori"
            data-path="../assets/photography/canon/"
-           data-images="7.1_fiori.jpg,7.2_fiori.jpg,7.3_fiori.jpg,7.4_fiori.jpg,7.5_fiori.jpg">
-        <img src="../assets/photography/canon/7.1_fiori.jpg" alt="Fiori" loading="lazy" />
+           data-images="7.1_fiori.webp,7.2_fiori.webp,7.3_fiori.webp,7.4_fiori.webp,7.5_fiori.webp">
+        <img src="../assets/photography/canon/7.1_fiori.webp" alt="Fiori" loading="lazy" />
         <span class="photo-trip-card__tag">Sentiero dei Fiori</span>
-      </div>
-
-      <div class="photo-trip-card"
-           data-folder="gletscher"
-           data-path="../assets/photography/canon/"
-           data-images="8.1_gletscher.jpg,8.2_gletscher.jpg,8.3_gletscher.jpg,8.4_gletscher.jpg,8.5_gletscher.jpg">
-        <img src="../assets/photography/canon/8.1_gletscher.jpg" alt="Gletscher" loading="lazy" />
-        <span class="photo-trip-card__tag">Vadret Pers</span>
       </div>
 
     </div><!-- /photo-trip-grid (Canon) -->
 
 
     <!-- ============================================================
-      FUJIFILM TRIP GRID (Fujifilm X100VI)
-      Durchgehend 3:4 → .photo-trip-grid--uniform (CSS-Grid, 4 Sp.)
+      FUJIFILM TRIP GRID (Fujifilm X100VI) — alle Pfade jetzt .webp
     ============================================================ -->
     <div class="photo-trip-grid photo-trip-grid--uniform hidden" id="fujifilmGrid">
 
       <div class="photo-camera-card">
-        <img src="../assets/images/camera_fujifilm.png" alt="Fujifilm X100VI" />
+        <img src="../assets/images/camera_fujifilm.webp" alt="Fujifilm X100VI" />
       </div>
 
       <div class="photo-trip-card"
            data-folder="costa-rica-1"
            data-path="../assets/photography/fujifilm/"
-           data-images="1.1_costa-rica.jpg,1.2_costa-rica.jpg,1.3_costa-rica.jpg,1.4_costa-rica.jpg">
-        <img src="../assets/photography/fujifilm/1.1_costa-rica.jpg" alt="Costa Rica" loading="lazy" />
+           data-images="1.1_costa-rica.webp,1.2_costa-rica.webp,1.3_costa-rica.webp,1.4_costa-rica.webp">
+        <img src="../assets/photography/fujifilm/1.1_costa-rica.webp" alt="Costa Rica" loading="lazy" />
         <span class="photo-trip-card__tag">Costa Rica</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="engadin"
            data-path="../assets/photography/fujifilm/"
-           data-images="2.1_engadin.jpg,2.2_engadin.jpg,2.3_engadin.jpg,2.4_engadin.jpg">
-        <img src="../assets/photography/fujifilm/2.1_engadin.jpg" alt="Engadin" loading="lazy" />
+           data-images="2.1_engadin.webp,2.2_engadin.webp,2.3_engadin.webp,2.4_engadin.webp">
+        <img src="../assets/photography/fujifilm/2.1_engadin.webp" alt="Engadin" loading="lazy" />
         <span class="photo-trip-card__tag">Muottas Muragl</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="panda-1"
            data-path="../assets/photography/fujifilm/"
-           data-images="3.1_panda.jpg,3.2_panda.jpg,3.3_panda.jpg,3.4_panda.jpg">
-        <img src="../assets/photography/fujifilm/3.1_panda.jpg" alt="Panda" loading="lazy" />
+           data-images="3.1_panda.webp,3.2_panda.webp,3.3_panda.webp,3.4_panda.webp">
+        <img src="../assets/photography/fujifilm/3.1_panda.webp" alt="Panda" loading="lazy" />
         <span class="photo-trip-card__tag">On the Road</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="costa-rica-2"
            data-path="../assets/photography/fujifilm/"
-           data-images="4.1_costa-rica.jpg,4.2_costa-rica.jpg,4.3_costa-rica.jpg,4.4_costa-rica.jpg,4.5_costa-rica.jpg">
-        <img src="../assets/photography/fujifilm/4.1_costa-rica.jpg" alt="Costa Rica" loading="lazy" />
+           data-images="4.1_costa-rica.webp,4.2_costa-rica.webp,4.3_costa-rica.webp,4.4_costa-rica.webp,4.5_costa-rica.webp">
+        <img src="../assets/photography/fujifilm/4.1_costa-rica.webp" alt="Costa Rica" loading="lazy" />
         <span class="photo-trip-card__tag">Santa Teresa</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="mexico-1"
            data-path="../assets/photography/fujifilm/"
-           data-images="5.1_mexico.jpg,5.2_mexico.jpg,5.3_mexico.jpg,5.4_mexico.jpg">
-        <img src="../assets/photography/fujifilm/5.1_mexico.jpg" alt="Mexico" loading="lazy" />
+           data-images="5.1_mexico.webp,5.2_mexico.webp,5.3_mexico.webp,5.4_mexico.webp">
+        <img src="../assets/photography/fujifilm/5.1_mexico.webp" alt="Mexico" loading="lazy" />
         <span class="photo-trip-card__tag">Oaxaca</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="panda-2"
            data-path="../assets/photography/fujifilm/"
-           data-images="6.1_panda.jpg,6.2_panda.jpg,6.3_panda.jpg,6.4_panda.jpg">
-        <img src="../assets/photography/fujifilm/6.1_panda.jpg" alt="Panda" loading="lazy" />
+           data-images="6.1_panda.webp,6.2_panda.webp,6.3_panda.webp,6.4_panda.webp">
+        <img src="../assets/photography/fujifilm/6.1_panda.webp" alt="Panda" loading="lazy" />
         <span class="photo-trip-card__tag">Berninapass</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="mexico-2"
            data-path="../assets/photography/fujifilm/"
-           data-images="7.1_mexico.jpg,7.2_mexico.jpg,7.3_mexico.jpg,7.4_mexico.jpg,7.5_mexico.jpg">
-        <img src="../assets/photography/fujifilm/7.1_mexico.jpg" alt="Mexico" loading="lazy" />
+           data-images="7.1_mexico.webp,7.2_mexico.webp,7.3_mexico.webp,7.4_mexico.webp,7.5_mexico.webp">
+        <img src="../assets/photography/fujifilm/7.1_mexico.webp" alt="Mexico" loading="lazy" />
         <span class="photo-trip-card__tag">Mexico</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="snow"
            data-path="../assets/photography/fujifilm/"
-           data-images="8.1_snow.jpg,8.2_snow.jpg,8.3_snow.jpg,8.4_snow.jpg,8.5_snow.jpg">
-        <img src="../assets/photography/fujifilm/8.1_snow.jpg" alt="Snow" loading="lazy" />
+           data-images="8.1_snow.webp,8.2_snow.webp,8.3_snow.webp,8.4_snow.webp,8.5_snow.webp">
+        <img src="../assets/photography/fujifilm/8.1_snow.webp" alt="Snow" loading="lazy" />
         <span class="photo-trip-card__tag">Corvatsch</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="mexico-3"
            data-path="../assets/photography/fujifilm/"
-           data-images="10.1_mexico.jpg,10.2_mexico.jpg,10.3_mexico.jpg">
-        <img src="../assets/photography/fujifilm/10.1_mexico.jpg" alt="Mexico" loading="lazy" />
+           data-images="10.1_mexico.webp,10.2_mexico.webp,10.3_mexico.webp">
+        <img src="../assets/photography/fujifilm/10.1_mexico.webp" alt="Mexico" loading="lazy" />
         <span class="photo-trip-card__tag">Puerto Escondido</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="beanie"
            data-path="../assets/photography/fujifilm/"
-           data-images="11.1_beanie.jpg,11.2_beanie.jpg,11.3_beanie.jpg,11.4_beanie.jpg,11.5_beanie.jpg">
-        <img src="../assets/photography/fujifilm/11.1_beanie.jpg" alt="Beanie" loading="lazy" />
+           data-images="11.1_beanie.webp,11.2_beanie.webp,11.3_beanie.webp,11.4_beanie.webp,11.5_beanie.webp">
+        <img src="../assets/photography/fujifilm/11.1_beanie.webp" alt="Beanie" loading="lazy" />
         <span class="photo-trip-card__tag">Headhugs by *k</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="mexico-4"
            data-path="../assets/photography/fujifilm/"
-           data-images="12.1_mexico.jpg,12.2_mexico.jpg,12.3_mexico.jpg,12.4_mexico.jpg,12.5_mexico.jpg">
-        <img src="../assets/photography/fujifilm/12.1_mexico.jpg" alt="Mexico" loading="lazy" />
+           data-images="12.1_mexico.webp,12.2_mexico.webp,12.3_mexico.webp,12.4_mexico.webp,12.5_mexico.webp">
+        <img src="../assets/photography/fujifilm/12.1_mexico.webp" alt="Mexico" loading="lazy" />
         <span class="photo-trip-card__tag">Oaxaca</span>
       </div>
 
@@ -263,192 +236,198 @@
 
 
     <!-- ============================================================
-      ANALOG TRIP GRID
-      GEMISCHTE Formate (Hoch- & Querformat) → normale
-      .photo-trip-grid (Flexbox, KEIN --uniform mehr) — alle Karten
-      gleiche Höhe, Breite variiert automatisch je nach Format.
+      ANALOG TRIP GRID — alle Pfade jetzt .webp
     ============================================================ -->
     <div class="photo-trip-grid hidden" id="analogueGrid">
 
       <div class="photo-camera-card">
-        <img src="../assets/images/camera_analogue.png" alt="Analog" />
+        <img src="../assets/images/camera_analogue.webp" alt="Analog" />
       </div>
 
       <div class="photo-trip-card"
            data-folder="peter"
            data-path="../assets/photography/analogue/"
-           data-images="1.1_peter.jpg,1.2_peter.jpg,1.3_peter.jpg">
-        <img src="../assets/photography/analogue/1.1_peter.jpg" alt="Peter" loading="lazy" />
-        <span class="photo-trip-card__tag">Peter</span>
-      </div>
-
-      <div class="photo-trip-card photo-trip-card--landscape"
-           data-folder="liguria"
-           data-path="../assets/photography/analogue/"
-           data-images="5.1_liguria.JPG,5.2_liguria.JPG,5.3_liguria.JPG,5.4_liguria.JPG,5.5_liguria.JPG">
-        <img src="../assets/photography/analogue/5.1_liguria.JPG" alt="Liguria" loading="lazy" />
-        <span class="photo-trip-card__tag">Liguria</span>
+           data-images="1.1_peter.webp,1.2_peter.webp,1.3_peter.webp">
+        <img src="../assets/photography/analogue/1.1_peter.webp" alt="Peter" loading="lazy" />
+        <span class="photo-trip-card__tag">Winter Portraits</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="fuerteventura"
            data-path="../assets/photography/analogue/"
-           data-images="2.1_fuerteventura.JPG,2.2_fuerteventura.JPG,2.3_fuerteventura.JPG,2.4_fuerteventura.JPG">
-        <img src="../assets/photography/analogue/2.1_fuerteventura.JPG" alt="Fuerteventura" loading="lazy" />
+           data-images="2.1_fuerteventura.webp,2.2_fuerteventura.webp,2.3_fuerteventura.webp,2.4_fuerteventura.webp">
+        <img src="../assets/photography/analogue/2.1_fuerteventura.webp" alt="Fuerteventura" loading="lazy" />
         <span class="photo-trip-card__tag">Fuerteventura</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="london"
+           data-path="../assets/photography/analogue/"
+           data-images="3.1_london.webp,3.2_london.webp,3.3_london.webp,3.4_london.webp,3.5_london.webp">
+        <img src="../assets/photography/analogue/3.1_london.webp" alt="London" loading="lazy" />
+        <span class="photo-trip-card__tag">London</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="liguria"
+           data-path="../assets/photography/analogue/"
+           data-images="5.1_liguria.webp,5.2_liguria.webp,5.3_liguria.webp,5.4_liguria.webp">
+        <img src="../assets/photography/analogue/5.1_liguria.webp" alt="Liguria" loading="lazy" />
+        <span class="photo-trip-card__tag">Liguria</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="engadin"
            data-path="../assets/photography/analogue/"
-           data-images="9.1_engadin.JPG,9.2_engadin.JPG,9.3_engadin.JPG">
-        <img src="../assets/photography/analogue/9.1_engadin.JPG" alt="Engadin" loading="lazy" />
+           data-images="6.1_engadin.webp,6.2_engadin.webp,6.3_engadin.webp">
+        <img src="../assets/photography/analogue/6.1_engadin.webp" alt="Engadin" loading="lazy" />
         <span class="photo-trip-card__tag">Engadin</span>
       </div>
 
       <div class="photo-trip-card photo-trip-card--landscape"
            data-folder="lucca"
            data-path="../assets/photography/analogue/"
-           data-images="7.1_lucca.JPG,7.2_lucca.JPG,7.3_lucca.JPG,7.4_lucca.JPG">
-        <img src="../assets/photography/analogue/7.1_lucca.JPG" alt="Lucca" loading="lazy" />
+           data-images="7.1_lucca.webp,7.2_lucca.webp,7.3_lucca.webp,7.4_lucca.webp">
+        <img src="../assets/photography/analogue/7.1_lucca.webp" alt="Lucca" loading="lazy" />
         <span class="photo-trip-card__tag">Lucca</span>
       </div>
 
       <div class="photo-trip-card photo-trip-card--landscape"
            data-folder="staz"
            data-path="../assets/photography/analogue/"
-           data-images="8.1_staz.jpg,8.2_staz.jpg,8.3_staz.jpg,8.4_staz.jpg">
-        <img src="../assets/photography/analogue/8.1_staz.jpg" alt="Staz" loading="lazy" />
-        <span class="photo-trip-card__tag">Staz</span>
+           data-images="8.1_staz.webp,8.2_staz.webp,8.3_staz.webp,8.4_staz.webp">
+        <img src="../assets/photography/analogue/8.1_staz.webp" alt="Staz" loading="lazy" />
+        <span class="photo-trip-card__tag">Lej da Staz</span>
       </div>
 
       <div class="photo-trip-card"
-           data-folder="mirko"
+           data-folder="engadin-summer"
            data-path="../assets/photography/analogue/"
-           data-images="4.1_mirko.jpg,4.2_mirko.jpg">
-        <img src="../assets/photography/analogue/4.1_mirko.jpg" alt="Mirko" loading="lazy" />
-        <span class="photo-trip-card__tag">Mirko</span>
+           data-images="9.1_engadin.webp,9.2_engadin.webp,9.3_engadin.webp">
+        <img src="../assets/photography/analogue/9.1_engadin.webp" alt="Engadin Summer" loading="lazy" />
+        <span class="photo-trip-card__tag">Engadin Summer</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="skitour"
            data-path="../assets/photography/analogue/"
-           data-images="10.1_skitour.jpg,10.2_skitour.jpg,10.3_skitour.jpg,10.4_skitour.jpg,10.5_skitour.jpg">
-        <img src="../assets/photography/analogue/10.1_skitour.jpg" alt="Skitour" loading="lazy" />
-        <span class="photo-trip-card__tag">Skitour</span>
+           data-images="10.1_skitour.webp,10.2_skitour.webp,10.3_skitour.webp,10.4_skitour.webp,10.5_skitour.webp">
+        <img src="../assets/photography/analogue/10.1_skitour.webp" alt="Skitour" loading="lazy" />
+        <span class="photo-trip-card__tag">Skitouring</span>
       </div>
 
     </div><!-- /photo-trip-grid (Analog) -->
 
 
     <!-- ============================================================
-      SONY TRIP GRID (Sony A7III)
-      GEMISCHTE Formate (Hoch- & Querformat) → normale
-      .photo-trip-grid (Flexbox, KEIN --uniform mehr) — alle Karten
-      gleiche Höhe, Breite variiert automatisch je nach Format.
+      SONY TRIP GRID (Sony A7III) — alle Pfade jetzt .webp
     ============================================================ -->
     <div class="photo-trip-grid hidden" id="sonyGrid">
 
       <div class="photo-camera-card">
-        <img src="../assets/images/camera_sony.png" alt="Sony A7III" />
+        <img src="../assets/images/camera_sony.webp" alt="Sony A7III" />
       </div>
 
       <div class="photo-trip-card"
            data-folder="hike"
            data-path="../assets/photography/sony/"
-           data-images="1.1_hike.jpg,1.2_hike.jpg,1.3_hike.jpg">
-        <img src="../assets/photography/sony/1.1_hike.jpg" alt="Hike" loading="lazy" />
-        <span class="photo-trip-card__tag">Hike</span>
+           data-images="1.1_hike.webp,1.2_hike.webp,1.3_hike.webp">
+        <img src="../assets/photography/sony/1.1_hike.webp" alt="Hiking in Norway" loading="lazy" />
+        <span class="photo-trip-card__tag">Hiking in Norway</span>
       </div>
 
       <div class="photo-trip-card"
            data-folder="leon"
            data-path="../assets/photography/sony/"
-           data-images="2.1_leon.jpg,2.2_leon.jpg,2.3_leon.jpg,2.4_leon.jpg">
-        <img src="../assets/photography/sony/2.1_leon.jpg" alt="Leon" loading="lazy" />
-        <span class="photo-trip-card__tag">Leon</span>
-      </div>
-
-      <div class="photo-trip-card"
-           data-folder="visuelle-2"
-           data-path="../assets/photography/sony/"
-           data-images="9.1_visuelle.jpg,9.2_visuelle.jpg,9.3_visuelle.jpg">
-        <img src="../assets/photography/sony/9.1_visuelle.jpg" alt="Visuelle" loading="lazy" />
-        <span class="photo-trip-card__tag">Visuelle</span>
-      </div>
-
-      <div class="photo-trip-card photo-trip-card--landscape"
-           data-folder="seminar"
-           data-path="../assets/photography/sony/"
-           data-images="6.1_seminar.jpg,6.2_seminar.jpg,6.3_seminar.jpg,6.4_seminar.jpg,6.5_seminar.jpg">
-        <img src="../assets/photography/sony/6.1_seminar.jpg" alt="Seminar" loading="lazy" />
-        <span class="photo-trip-card__tag">Seminar</span>
-      </div>
-
-      <div class="photo-trip-card photo-trip-card--landscape"
-           data-folder="sue"
-           data-path="../assets/photography/sony/"
-           data-images="4.1_sue.jpg,4.2_sue.jpg,4.3_sue.jpg,4.4_sue.jpg,4.5_sue.jpg">
-        <img src="../assets/photography/sony/4.1_sue.jpg" alt="Sue" loading="lazy" />
-        <span class="photo-trip-card__tag">Sue</span>
-      </div>
-
-      <div class="photo-trip-card"
-           data-folder="bea"
-           data-path="../assets/photography/sony/"
-           data-images="10.1_bea.jpg,10.2_bea.jpg,10.3_bea.jpg,10.4_bea.jpg,10.5_bea.jpg">
-        <img src="../assets/photography/sony/10.1_bea.jpg" alt="Bea" loading="lazy" />
-        <span class="photo-trip-card__tag">Bea</span>
-      </div>
-
-      <div class="photo-trip-card photo-trip-card--landscape"
-           data-folder="norway"
-           data-path="../assets/photography/sony/"
-           data-images="5.1_norway.jpg,5.2_norway.jpg,5.3_norway.jpg">
-        <img src="../assets/photography/sony/5.1_norway.jpg" alt="Norway" loading="lazy" />
-        <span class="photo-trip-card__tag">Norway</span>
-      </div>
-
-      <div class="photo-trip-card"
-           data-folder="staz"
-           data-path="../assets/photography/sony/"
-           data-images="11.1_staz.jpg,11.2_staz.jpg,11.3_staz.jpg,11.4_staz.jpg,11.5_staz.jpg">
-        <img src="../assets/photography/sony/11.1_staz.jpg" alt="Staz" loading="lazy" />
-        <span class="photo-trip-card__tag">Staz</span>
-      </div>
-
-      <div class="photo-trip-card photo-trip-card--landscape"
-           data-folder="ski"
-           data-path="../assets/photography/sony/"
-           data-images="7.1_ski.jpg,7.2_ski.jpg,7.3_ski.jpg,7.4_ski.jpg,7.5_ski.jpg">
-        <img src="../assets/photography/sony/7.1_ski.jpg" alt="Ski" loading="lazy" />
-        <span class="photo-trip-card__tag">Ski</span>
+           data-images="2.1_leon.webp,2.2_leon.webp,2.3_leon.webp,2.4_leon.webp">
+        <img src="../assets/photography/sony/2.1_leon.webp" alt="Portraits on the Glacier" loading="lazy" />
+        <span class="photo-trip-card__tag">Portraits on the Glacier</span>
       </div>
 
       <div class="photo-trip-card photo-trip-card--landscape"
            data-folder="visuelle-1"
            data-path="../assets/photography/sony/"
-           data-images="3.1_visuelle.jpg,3.2_visuelle.jpg,3.3_visuelle.jpg,3.4_visuelle.jpg">
-        <img src="../assets/photography/sony/3.1_visuelle.jpg" alt="Visuelle" loading="lazy" />
-        <span class="photo-trip-card__tag">Visuelle</span>
+           data-images="3.1_visuelle.webp,3.2_visuelle.webp,3.3_visuelle.webp,3.4_visuelle.webp">
+        <img src="../assets/photography/sony/3.1_visuelle.webp" alt="Föhrenkraftseminar 2.0" loading="lazy" />
+        <span class="photo-trip-card__tag">Föhrenkraftseminar 2.0</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="sue"
+           data-path="../assets/photography/sony/"
+           data-images="4.1_sue.webp,4.2_sue.webp,4.3_sue.webp,4.4_sue.webp,4.5_sue.webp">
+        <img src="../assets/photography/sony/4.1_sue.webp" alt="Portraits Visuelle" loading="lazy" />
+        <span class="photo-trip-card__tag">Portraits Visuelle</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="norway"
+           data-path="../assets/photography/sony/"
+           data-images="5.1_norway.webp,5.2_norway.webp,5.3_norway.webp">
+        <img src="../assets/photography/sony/5.1_norway.webp" alt="Sunsets in Norway" loading="lazy" />
+        <span class="photo-trip-card__tag">Sunsets in Norway</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="seminar"
+           data-path="../assets/photography/sony/"
+           data-images="6.1_seminar.webp,6.2_seminar.webp,6.3_seminar.webp,6.4_seminar.webp,6.5_seminar.webp">
+        <img src="../assets/photography/sony/6.1_seminar.webp" alt="Föhrenkraftseminar 1.0" loading="lazy" />
+        <span class="photo-trip-card__tag">Föhrenkraftseminar 1.0</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="ski"
+           data-path="../assets/photography/sony/"
+           data-images="7.1_ski.webp,7.2_ski.webp,7.3_ski.webp,7.4_ski.webp,7.5_ski.webp">
+        <img src="../assets/photography/sony/7.1_ski.webp" alt="Slope Shooting in Laax" loading="lazy" />
+        <span class="photo-trip-card__tag">Slope Shooting in Laax</span>
+      </div>
+
+      <!-- 🟡 Bitte kurz prüfen: Hoch- oder Querformat? Falls Quer,
+           "photo-trip-card--landscape" Klasse ergänzen -->
+      <div class="photo-trip-card"
+           data-folder="margarita"
+           data-path="../assets/photography/sony/"
+           data-images="8.1_margarita.webp,8.2_margarita.webp,8.3_margarita.webp,8.4_margarita.webp">
+        <img src="../assets/photography/sony/8.1_margarita.webp" alt="Portraits at Sunset" loading="lazy" />
+        <span class="photo-trip-card__tag">Portraits at Sunset</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="visuelle-2"
+           data-path="../assets/photography/sony/"
+           data-images="9.1_visuelle.webp,9.2_visuelle.webp,9.3_visuelle.webp">
+        <img src="../assets/photography/sony/9.1_visuelle.webp" alt="Office Shooting" loading="lazy" />
+        <span class="photo-trip-card__tag">Office Shooting</span>
+      </div>
+
+      <div class="photo-trip-card"
+           data-folder="bea"
+           data-path="../assets/photography/sony/"
+           data-images="10.1_bea.webp,10.2_bea.webp,10.3_bea.webp,10.4_bea.webp,10.5_bea.webp">
+        <img src="../assets/photography/sony/10.1_bea.webp" alt="Meditation in the Forest" loading="lazy" />
+        <span class="photo-trip-card__tag">Meditation in the Forest</span>
+      </div>
+
+      <div class="photo-trip-card photo-trip-card--landscape"
+           data-folder="staz"
+           data-path="../assets/photography/sony/"
+           data-images="11.1_staz.webp,11.2_staz.webp,11.3_staz.webp,11.4_staz.webp,11.5_staz.webp">
+        <img src="../assets/photography/sony/11.1_staz.webp" alt="Stazerwald" loading="lazy" />
+        <span class="photo-trip-card__tag">Stazerwald</span>
       </div>
 
     </div><!-- /photo-trip-grid (Sony) -->
 
 
-    <!-- ============================================================
-      BACK TO PORTFOLIO BUTTON
-    ============================================================ -->
     <div class="back-to-portfolio">
-      <a href="portfolio.html" class="back-to-portfolio__button">&lt; Back to Portfolio</a>
+      <a href="portfolio.html" class="back-to-portfolio__button">&lt; back to portfolio</a>
     </div>
 
   </main>
 
 
-  <!-- ============================================================
-    FOOTER — neuer globaler Standard
-  ============================================================ -->
   <footer class="site-footer">
     <div>
       <div class="site-footer__brand-row">
