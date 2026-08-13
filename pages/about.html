@@ -10,6 +10,12 @@
   <meta property="og:description" content="Annika Veclani, multimedia producer from the Engadin, St. Moritz. Media Engineering graduate, snowboard instructor and lifestyle content creator." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://www.nnika.ch/about" />
+  <meta property="og:image" content="https://nnika.ch/assets/images/opengraph.jpg" />
+  <meta property="og:image:type" content="image/jpeg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://nnika.ch/assets/images/opengraph.jpg" />
   <link rel="stylesheet" href="../css/style.css" />
   <link rel="stylesheet" href="../css/portfolio-detail.css" />
   <link rel="stylesheet" href="../css/about.css" />
@@ -32,14 +38,19 @@
 
   <main class="detail-main about-main">
 
+    <!-- H1 jetzt oberhalb, linksbündig, volle Breite — dadurch
+         starten Profilbild und Text-Spalte darunter auf gleicher
+         Höhe (vorher stand H1 in der Text-Spalte und schob den
+         Text-Start gegenüber dem Bild nach unten) -->
+    <h1 class="detail-title about-page-title">About</h1>
+
     <!-- PROFILBILD + TEXT + CTA -->
     <section class="about-intro">
       <div class="about-portrait project-collage--framed">
-        <img src="../assets/images/annika.JPG" alt="Annika Veclani" />
-        <img src="../assets/images/paper-frame.png" class="paper-frame-overlay" alt="" />
+        <img src="../assets/images/annika.JPG" alt="Annika Veclani" loading="eager" decoding="sync" fetchpriority="high" />
+        <img src="../assets/images/paper-frame.png" class="paper-frame-overlay" alt="" loading="eager" decoding="sync" />
       </div>
       <div class="about-intro__text">
-        <h1 class="detail-title">About</h1>
         <p class="detail-intro-text">
           I'm Annika, a multimedia producer based in the Engadin, St. Moritz. I hold a Bachelor in Media Engineering from FHGR and BFH, with a major in Branded Motion.
         </p>
@@ -52,7 +63,7 @@
         <div class="about-cta about-cta--inline">
           <p class="about-cta__text">Want to work together? Let's talk.</p>
           <div class="about-cta__links">
-            <a href="mailto:hello@nnika.ch" class="about-cta__link">Email</a>
+            <a href="mailto:hi@nnika.ch" class="about-cta__link">Email</a>
             <a href="https://www.linkedin.com/in/annikaveclani" target="_blank" rel="noopener noreferrer" class="about-cta__link">LinkedIn</a>
             <a href="https://www.instagram.com/o.nnika" target="_blank" rel="noopener noreferrer" class="about-cta__link">Instagram</a>
             <a href="../assets/pdf/veclani-annika_CV.pdf" download class="about-cta__link">Download CV</a>

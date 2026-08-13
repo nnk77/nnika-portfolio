@@ -1,11 +1,19 @@
 /* ============================================================
    *nnika Portfolio — polaroids.js
-   ÖFFENTLICH: eine fest ausgewählte Reihe Polaroids ist immer
-   sichtbar (PUBLIC_FILENAMES, in genau dieser Reihenfolge).
-   GESPERRT: alle übrigen Polaroids aus index.json sind erst
-   nach korrekter Passwort-Eingabe sichtbar (SHA-256-Hash-
-   Vergleich, kein Klartext-Passwort im Code — siehe
-   PASSWORD_HASH weiter unten).
+   ÖFFENTLICH SICHTBAR: eine fest ausgewählte Reihe Polaroids ist
+   immer als Thumbnail sichtbar (PUBLIC_FILENAMES, in genau dieser
+   Reihenfolge) — Hover-Zoom funktioniert für ALLE Polaroids,
+   unabhängig vom Passwort-Status.
+
+   PASSWORT-PFLICHT ZUM ÖFFNEN/DOWNLOADEN: gilt für JEDES Polaroid,
+   auch die öffentlich sichtbaren 10. Klickt man ohne gültiges
+   Passwort (diese Sitzung) auf ein Polaroid, öffnet sich NICHT die
+   Lightbox — stattdessen scrollt die Seite zum Passwort-Feld und
+   das Feld "schüttelt" kurz als Hinweis.
+
+   SESSION-MERKER: einmal korrekt eingegeben, bleibt für den Rest
+   der Sitzung entsperrt (sessionStorage) — auch nach Reload
+   innerhalb derselben Sitzung, bis der Tab/Browser geschlossen wird.
 
    🟡 Kein echter Server-seitiger Schutz — rein client-seitig,
    reicht gegen zufällige Besucher/Google-Bildersuche, hält aber
@@ -19,9 +27,12 @@
 const ITEMS_PER_PAGE = 20;
 const THUMB_PATH     = '../assets/polaroids/web_thumbs/';
 const DOWNLOAD_PATH  = '../assets/polaroids/web_download/';
+const SESSION_KEY     = 'nnikaPolaroidsUnlocked';
 
 // 🟡 Fest kuratierte, immer sichtbare Auswahl — genau in dieser
-// Reihenfolge, NICHT gemischt.
+// Reihenfolge, NICHT gemischt. Diese 10 sind zwar immer als
+// Thumbnail sichtbar, brauchen aber jetzt genau wie der Rest ein
+// gültiges Passwort, um geöffnet/heruntergeladen zu werden.
 const PUBLIC_FILENAMES = [
   'polaroid_001.jpeg',
   'polaroid_007.jpeg',
@@ -36,13 +47,12 @@ const PUBLIC_FILENAMES = [
 ];
 
 // 🟡 SHA-256-Hash des Passworts — KEIN Klartext-Passwort im Code.
-// Platzhalter, wird ersetzt sobald das echte Passwort feststeht.
 const PASSWORD_HASH = '3ba0dd9b804a0d0a41b21fcfd76939b0da1a8161941d027932e45d475d92f53b';
 
 let lockedPolaroids = []; // alle Polaroids AUSSER den öffentlichen, gemischt
 let visibleCount    = 0;
 let masonryInstance = null;
-let isUnlocked       = false;
+let isUnlocked       = sessionStorage.getItem(SESSION_KEY) === '1';
 
 const grid           = document.getElementById('polaroidGrid');
 const loadMoreBtn     = document.getElementById('loadMoreBtn');
@@ -79,34 +89,31 @@ async function sha256(text) {
 
 
 /* ------------------------------------------------------------
-   1. Öffentliche Auswahl sofort rendern, dann JSON laden für
-   den gesperrten Rest (Passwort-Gate statt direktem Anzeigen).
+   1. Öffentliche Auswahl sofort rendern (als Thumbnail — Klick-
+   Verhalten hängt separat vom Passwort-Status ab, siehe unten),
+   dann JSON laden für den Rest.
 ------------------------------------------------------------ */
 renderItems(PUBLIC_FILENAMES, true);
 
 fetch('../assets/polaroids/index.json')
   .then(res => res.json())
   .then(data => {
-    // Alle Polaroids AUSSER den bereits öffentlich gezeigten
     const remaining = data.filter(filename => !PUBLIC_FILENAMES.includes(filename));
     lockedPolaroids = shuffleArray(remaining);
 
-    if (lockedPolaroids.length === 0) {
-      // Nichts mehr zu sperren — Passwort-Gate erst gar nicht zeigen
+    if (isUnlocked) {
+      // Schon in dieser Sitzung freigeschaltet — Rest sofort zeigen,
+      // kein erneutes Passwort nötig
+      revealLockedPolaroids();
+    } else if (lockedPolaroids.length === 0) {
       passwordGate.classList.add('hidden');
     }
-    // Passwort-Gate ist per Default sichtbar (siehe HTML) —
-    // erst nach korrekter Eingabe wird auf den normalen
-    // Load-More-Flow umgeschaltet, siehe unlockLockedPolaroids().
   })
   .catch(err => console.error('Fehler beim Laden von index.json:', err));
 
 
 /* ------------------------------------------------------------
    2. Items rendern + Masonry
-   isFirstBatch: true für die initiale öffentliche Auswahl,
-   false für alles was danach (nach Passwort) nachgeladen wird —
-   steuert nur, ob der Footer-Fade-In ausgelöst wird.
 ------------------------------------------------------------ */
 function renderItems(filenames, isFirstBatch = false) {
   const newElements = [];
@@ -123,7 +130,7 @@ function renderItems(filenames, isFirstBatch = false) {
     img.loading = 'lazy';
 
     div.appendChild(img);
-    div.addEventListener('click', () => openLightbox(div));
+    div.addEventListener('click', () => handlePolaroidClick(div));
     grid.appendChild(div);
     newElements.push(div);
   });
@@ -157,7 +164,37 @@ function renderItems(filenames, isFirstBatch = false) {
 
 
 /* ------------------------------------------------------------
-   3. Passwort-Prüfung
+   3. Klick-Handler — gilt für ALLE Polaroids (öffentliche 10
+   genauso wie die gesperrten). Ohne gültiges Passwort (diese
+   Sitzung) öffnet sich die Lightbox NICHT — stattdessen scrollt
+   die Seite zum Passwort-Feld + Shake-Hinweis.
+------------------------------------------------------------ */
+function handlePolaroidClick(item) {
+  if (isUnlocked) {
+    openLightbox(item);
+    return;
+  }
+
+  passwordGate.scrollIntoView({ behavior: 'smooth', block: 'center' });
+
+  // Kurze Verzögerung, damit der Scroll spürbar begonnen hat,
+  // bevor die Shake-Animation losgeht — wirkt sonst wie zwei
+  // unabhängige Ereignisse statt einer zusammenhängenden Reaktion
+  window.setTimeout(() => {
+    passwordGate.classList.remove('is-shaking');
+    void passwordGate.offsetWidth; // Reflow erzwingen, damit die Animation bei wiederholtem Klick neu startet
+    passwordGate.classList.add('is-shaking');
+    passwordInput.focus();
+  }, 150);
+
+  passwordGate.addEventListener('animationend', () => {
+    passwordGate.classList.remove('is-shaking');
+  }, { once: true });
+}
+
+
+/* ------------------------------------------------------------
+   4. Passwort-Prüfung
 ------------------------------------------------------------ */
 passwordGate.addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -165,7 +202,9 @@ passwordGate.addEventListener('submit', async (e) => {
   const enteredHash = await sha256(passwordInput.value);
 
   if (enteredHash === PASSWORD_HASH) {
-    unlockLockedPolaroids();
+    sessionStorage.setItem(SESSION_KEY, '1');
+    isUnlocked = true;
+    revealLockedPolaroids();
   } else {
     passwordError.hidden = false;
     passwordInput.value = '';
@@ -173,8 +212,7 @@ passwordGate.addEventListener('submit', async (e) => {
   }
 });
 
-function unlockLockedPolaroids() {
-  isUnlocked = true;
+function revealLockedPolaroids() {
   passwordGate.classList.add('hidden');
 
   visibleCount = Math.min(ITEMS_PER_PAGE, lockedPolaroids.length);
@@ -187,9 +225,7 @@ function unlockLockedPolaroids() {
 
 
 /* ------------------------------------------------------------
-   4. Load More — läuft nur auf den gesperrten (jetzt
-   freigeschalteten) Polaroids, die öffentliche Auswahl ist ja
-   schon komplett sichtbar.
+   5. Load More
 ------------------------------------------------------------ */
 loadMoreBtn.addEventListener('click', () => {
   const nextCount = Math.min(visibleCount + ITEMS_PER_PAGE, lockedPolaroids.length);
@@ -202,7 +238,7 @@ loadMoreBtn.addEventListener('click', () => {
 
 
 /* ------------------------------------------------------------
-   5. Lightbox
+   6. Lightbox
 ------------------------------------------------------------ */
 const lightbox      = document.getElementById('polaroidLightbox');
 const lightboxImg   = document.getElementById('lightboxImg');

@@ -177,6 +177,34 @@
   display: none;
 }
 
+/* ------------------------------------------------------------
+   SHAKE-HINWEIS — kurzes Schütteln des Passwort-Felds, wenn man
+   ohne gültiges Passwort auf ein Polaroid klickt (siehe
+   handlePolaroidClick() in polaroids.js). Signalisiert "hier
+   musst du zuerst was eingeben", ohne einen Alert/Dialog zu nutzen.
+------------------------------------------------------------ */
+@keyframes polaroidPasswordShake {
+  0%, 100% { transform: translateX(0); }
+  20%      { transform: translateX(-8px); }
+  40%      { transform: translateX(7px); }
+  60%      { transform: translateX(-5px); }
+  80%      { transform: translateX(4px); }
+}
+
+.polaroid-password-gate.is-shaking {
+  animation: polaroidPasswordShake 0.4s ease;
+}
+
+.polaroid-password-gate.is-shaking .polaroid-password-gate__input {
+  border-color: var(--rouge);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .polaroid-password-gate.is-shaking {
+    animation: none;
+  }
+}
+
 /* Lightbox */
 .polaroid-lightbox {
   display: none;

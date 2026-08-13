@@ -19,6 +19,14 @@
 .about-portrait {
   aspect-ratio: 3 / 4;
   filter: drop-shadow(10px 10px 24px rgba(0, 0, 0, 0.35));
+  /* 🐛 FIX: .project-collage--framed (geteilte Basis-Klasse, siehe
+     portfolio-detail.css) bringt "width: 78%; margin: 0 auto;" mit
+     — das zentrierte das Bild innerhalb seiner Grid-Spalte, statt
+     linksbündig mit der H1 abzuschliessen. Hier gezielt nur für
+     .about-portrait überschrieben (andere Seiten mit derselben
+     Basis-Klasse bleiben unangetastet). */
+  width: 80%;
+  margin: 0;
 }
 
 .about-portrait img:not(.paper-frame-overlay) {
@@ -48,7 +56,12 @@
 ------------------------------------------------------------ */
 .about-cta--inline {
   margin-top: 0;
-  margin-bottom: 0;
+  margin-bottom: 3rem;
+}
+
+/* Neuer Seitentitel oberhalb von Bild+Text */
+.about-page-title {
+  margin-bottom: 2rem;
 }
 
 .about-cta__text {
@@ -172,6 +185,12 @@
    fehlt). .site-header wird bereits durch die geteilte Regel
    automatisch mit erfasst.
 ------------------------------------------------------------ */
+.portfolio-subpage .about-page-title {
+  opacity: 0;
+  animation: detailFadeInUp 0.7s ease forwards;
+  animation-delay: 0.1s;
+}
+
 .portfolio-subpage .about-intro {
   opacity: 0;
   animation: detailFadeInUp 0.7s ease forwards;
@@ -185,6 +204,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .portfolio-subpage .about-page-title,
   .portfolio-subpage .about-intro,
   .portfolio-subpage .about-section {
     animation: none;

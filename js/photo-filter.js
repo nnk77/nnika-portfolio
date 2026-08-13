@@ -86,8 +86,6 @@ document.addEventListener('DOMContentLoaded', () => {
   function playGridRevealAnimation(grid) {
     if (!grid) return;
     grid.classList.remove('is-entering');
-    // erzwingt einen Reflow, damit die Animation bei erneutem
-    // Hinzufügen der Klasse (z.B. gleicher Tab nochmal) neu startet
     void grid.offsetWidth;
     grid.classList.add('is-entering');
     grid.addEventListener('animationend', () => {
@@ -167,8 +165,33 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ------------------------------------------------------------
   // 3) MOBILE — Auto-Shuffle + Tap-Übernahme
+  //    🐛 FIX: bisher nur 'click' registriert — auf iOS Safari
+  //    kann ein 'click' auf Elementen mit :hover-Styles (auch
+  //    nach dem CSS-Fix von letztens) in manchen Fällen weiterhin
+  //    verzögert oder inkonsistent feuern. 'touchstart' zusätzlich
+  //    registriert garantiert eine SOFORTIGE Reaktion beim ersten
+  //    Antippen, unabhängig von Safaris Klick-Simulation-Timing.
+  //    Doppel-Auslösung (touchstart UND click kurz danach) ist
+  //    unkritisch: der Handler bricht beim zweiten Aufruf selbst
+  //    ab, da "mobileActiveCard === card" dann bereits zutrifft.
   // ------------------------------------------------------------
   let mobileActiveCard = null;
+
+  function handleMobileCardActivate(event, card) {
+    if (!isMobile()) return;
+    if (mobileActiveCard === card) return;
+
+    event.preventDefault();
+
+    if (mobileActiveCard) {
+      stopShuffle(mobileActiveCard);
+      mobileActiveCard.classList.add('is-standby');
+    }
+
+    card.classList.remove('is-standby');
+    startShuffle(card);
+    mobileActiveCard = card;
+  }
 
   function setupMobileShuffle(grid) {
     if (!isMobile() || !grid) return;
@@ -181,9 +204,6 @@ document.addEventListener('DOMContentLoaded', () => {
       card.classList.remove('is-standby');
     });
 
-    // Hinweistext (wiederverwendetes Element) direkt VOR das Grid
-    // setzen — normaler Textfluss statt Overlay, kein Überlappen
-    // mit den Bildern mehr
     grid.parentNode.insertBefore(mobileHint, grid);
 
     const firstCard = cards[0];
@@ -196,21 +216,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (card.dataset.mobileTapBound === 'true') return;
       card.dataset.mobileTapBound = 'true';
 
-      card.addEventListener('click', (event) => {
-        if (!isMobile()) return;
-        if (mobileActiveCard === card) return;
-
-        event.preventDefault();
-
-        if (mobileActiveCard) {
-          stopShuffle(mobileActiveCard);
-          mobileActiveCard.classList.add('is-standby');
-        }
-
-        card.classList.remove('is-standby');
-        startShuffle(card);
-        mobileActiveCard = card;
-      });
+      card.addEventListener('touchstart', (event) => handleMobileCardActivate(event, card), { passive: false });
+      card.addEventListener('click', (event) => handleMobileCardActivate(event, card));
     });
   }
 

@@ -539,13 +539,25 @@
 }
 
 .portfolio-subpage .site-header,
-.portfolio-subpage .detail-intro {
+.portfolio-subpage .detail-intro,
+.portfolio-subpage .snow-intro {
   opacity: 0;
   animation: detailFadeInUp 0.7s ease forwards;
 }
 
 .portfolio-subpage .site-header  { animation-delay: 0.05s; }
 .portfolio-subpage .detail-intro { animation-delay: 0.2s; }
+.portfolio-subpage .snow-intro   { animation-delay: 0.2s; }
+
+/* Skills-Liste + Video auf der Snowsport-Seite ebenfalls gestaffelt
+   einblenden, analog zu den .project-block Fade-Ins auf den
+   anderen Detailseiten */
+.portfolio-subpage .snow-skills,
+.portfolio-subpage .snow-video {
+  opacity: 0;
+  animation: detailFadeInUp 0.7s ease forwards;
+  animation-delay: 0.35s;
+}
 
 .project-block {
   opacity: 0;
@@ -560,7 +572,10 @@
 
 @media (prefers-reduced-motion: reduce) {
   .portfolio-subpage .site-header,
-  .portfolio-subpage .detail-intro {
+  .portfolio-subpage .detail-intro,
+  .portfolio-subpage .snow-intro,
+  .portfolio-subpage .snow-skills,
+  .portfolio-subpage .snow-video {
     animation: none;
     opacity: 1;
     transform: none;
