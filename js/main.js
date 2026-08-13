@@ -204,3 +204,84 @@ document.querySelectorAll('video[autoplay]').forEach((video) => {
 
 
 console.log("*nnika — ready.");
+
+
+/* ------------------------------------------------------------
+   CUSTOM CURSOR — Stern, läuft auf der ganzen Seite
+   Seiten-Standardfarbe: Home = Butter (dunkler Foto-/Video-
+   Hintergrund), alle Unterseiten = Graphite (helle Linen/Butter-
+   Hintergründe bzw. Teppich). Der Footer ist auf JEDER Seite
+   dunkel (Graphite) und braucht deshalb data-cursor="light" —
+   siehe <footer class="site-footer"> in den HTML-Dateien.
+------------------------------------------------------------ */
+if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+  const cursorEl = document.createElement('div');
+  cursorEl.className = 'custom-cursor';
+  cursorEl.innerHTML = `<span class="custom-cursor__fill"></span>`;
+  document.body.appendChild(cursorEl);
+
+  const cursorFill = cursorEl.querySelector('.custom-cursor__fill');
+
+  const rootStyles = getComputedStyle(document.documentElement);
+  const CURSOR_LIGHT = rootStyles.getPropertyValue('--butter').trim();
+  const CURSOR_DARK  = rootStyles.getPropertyValue('--graphite').trim();
+
+  function defaultCursorColor() {
+    return document.body.classList.contains('home') ? CURSOR_LIGHT : CURSOR_DARK;
+  }
+
+  cursorFill.style.backgroundColor = defaultCursorColor();
+
+  // 🟡 NEU: Elemente, die IMMER gelb werden sollen, sobald man
+  // drüber hovert — unabhängig von der Seiten-Standardfarbe, weil
+  // sie selbst zu dunkel für den grauen Standard-Cursor sind (auch
+  // wenn sie nicht klickbar sind, z.B. Vorschauvideos):
+  //   - video: alle Vorschauvideos auf den Detailseiten
+  //   - .category-item: die PNGs auf dem Portfolio-Tisch
+  //   - .polaroid-item: einzelne Polaroid-Karten
+  //   - .about-portrait: Profilbild auf der About-Seite
+  // data-cursor="dark" auf einem Vorfahren-Element (z.B. die
+  // *nnika-Animation auf Home, .home__brand) hat trotzdem Vorrang
+  // — deshalb wird zuerst nach [data-cursor] gesucht, erst danach
+  // nach dieser generischen Liste.
+  const FORCE_LIGHT_SELECTOR = 'video, .category-item, .polaroid-item, .about-portrait';
+
+  document.addEventListener('mouseover', (e) => {
+    const colorTarget = e.target.closest('[data-cursor]');
+
+    if (colorTarget) {
+      cursorFill.style.backgroundColor =
+        colorTarget.dataset.cursor === 'dark' ? CURSOR_DARK : CURSOR_LIGHT;
+    } else if (e.target.closest(FORCE_LIGHT_SELECTOR)) {
+      cursorFill.style.backgroundColor = CURSOR_LIGHT;
+    } else {
+      cursorFill.style.backgroundColor = defaultCursorColor();
+    }
+  });
+
+  let mouseX = 0;
+  let mouseY = 0;
+  let cursorVisible = false;
+
+  window.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (!cursorVisible) {
+      cursorEl.style.opacity = '1';
+      cursorVisible = true;
+    }
+  });
+
+  document.addEventListener('mouseleave', () => {
+    cursorEl.style.opacity = '0';
+    cursorVisible = false;
+  });
+
+  function renderCursor() {
+    cursorEl.style.left = `${mouseX}px`;
+    cursorEl.style.top = `${mouseY}px`;
+    requestAnimationFrame(renderCursor);
+  }
+  requestAnimationFrame(renderCursor);
+}

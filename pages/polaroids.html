@@ -39,7 +39,8 @@
         A polaroid captures the moment twice: once through the lens, once as it slowly
         develops in your hands. No retakes, no edits, no copies. But they yellow,
         scratch and eventually disappear. So this is the archive: every photo scanned
-        and kept here, sharp, permanent and free to download.
+        and kept here, permanent and ready to download. If you were there, you
+        probably know the secret word ;)
       </p>
     </section>
 
@@ -70,10 +71,13 @@
       <a href="../index.html" class="polaroid-load-more__home">&lt; back to home</a>
     </div>
 
-    <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt) -->
+    <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt)
+         data-cursor="light" auf Backdrop + Panel: beide sind dunkel,
+         Cursor soll gelb bleiben solange die Lightbox offen ist,
+         egal wo genau man drüber hovert -->
     <div class="polaroid-lightbox" id="polaroidLightbox" aria-hidden="true">
-      <div class="polaroid-lightbox__backdrop" id="lightboxBackdrop"></div>
-      <div class="polaroid-lightbox__panel">
+      <div class="polaroid-lightbox__backdrop" id="lightboxBackdrop" data-cursor="light"></div>
+      <div class="polaroid-lightbox__panel" data-cursor="light">
         <button class="polaroid-lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
         <img class="polaroid-lightbox__img" id="lightboxImg" src="" alt="" />
         <a class="polaroid-lightbox__download" id="lightboxDownload" href="" download>Download ↓</a>
@@ -82,7 +86,7 @@
 
   </main>
 
-  <footer class="site-footer">
+  <footer class="site-footer" data-cursor="light">
     <div>
       <div class="site-footer__brand-row">
         <a href="../index.html" class="site-footer__logo" aria-label="*nnika — back to home">

@@ -70,6 +70,50 @@ img, video { display: block; max-width: 100%; }
 
 
 /* ------------------------------------------------------------
+   CUSTOM CURSOR — Stern, gilt auf der ganzen Seite
+   Standardfarbe: Home = Butter, alle Unterseiten = Graphite
+   (siehe defaultCursorColor() in main.js). Pro Element per
+   data-cursor="dark"/"light" überschreibbar — z.B. der Footer
+   ist auf jeder Seite dunkel und braucht deshalb data-cursor=
+   "light", egal ob Home oder Unterseite.
+------------------------------------------------------------ */
+@media (hover: hover) and (pointer: fine) {
+  *, *::before, *::after {
+    cursor: none;
+  }
+
+  .custom-cursor {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 25px;
+    height: 25px;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    z-index: 9999;
+    will-change: transform;
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+
+  .custom-cursor__fill {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: url('../assets/images/star-cursor.png');
+    mask-image: url('../assets/images/star-cursor.png');
+    -webkit-mask-size: contain;
+    mask-size: contain;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-position: center;
+    mask-position: center;
+    background-color: var(--butter);
+    transition: background-color 0.15s ease;
+  }
+}
+
+
+/* ------------------------------------------------------------
    3. HOME PAGE
 ------------------------------------------------------------ */
 .home__bg-video {

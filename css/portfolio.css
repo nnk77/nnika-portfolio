@@ -137,7 +137,6 @@
   border: none;
   border-radius: 100px;
   padding: 0.6em 1.4em;
-  cursor: pointer;
   box-shadow: 2px 3px 8px rgba(0, 0, 0, 0.12);
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
@@ -230,7 +229,6 @@
   top: var(--cat-top);
   left: var(--cat-left);
   display: block;
-  cursor: pointer;
   text-decoration: none;
   z-index: var(--cat-z, 1);
   transform: translate(-50%, -50%);

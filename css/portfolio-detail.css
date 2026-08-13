@@ -75,6 +75,18 @@
   margin-bottom: 8rem;
 }
 
+/* 🟡 FIX: Grid-Spalten haben standardmässig eine implizite
+   Mindestbreite basierend auf ihrem Inhalt (min-width: auto) —
+   bei einem Video als Inhalt kann das dazu führen, dass die
+   Spalte beim Verkleinern des Fensters nicht richtig mitschrumpft,
+   das Video bleibt effektiv zu breit und wirkt "abgeschnitten"/
+   riesig. min-width: 0 erlaubt den Grid-Kindern, kleiner als ihr
+   Inhalt zu werden, damit die prozentualen Breiten (width:58%
+   etc.) tatsächlich greifen. */
+.project-block > * {
+  min-width: 0;
+}
+
 .project-block--reverse {
   grid-template-columns: 1fr 1.1fr;
 }
@@ -137,9 +149,14 @@
   aspect-ratio: 1756 / 2474;
 }
 
+/* 🟡 max-width ergänzt — reine Vorschau, sollte nie unnötig gross
+   werden, egal wie breit die Grid-Spalte gerade ist */
 .project-collage--framed--reel {
   aspect-ratio: 9 / 16;
   width: 58%;
+  max-width: 280px;
+  margin-left: auto;
+  margin-right: auto;
 }
 
 .project-collage--youtube {

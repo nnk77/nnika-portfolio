@@ -33,7 +33,6 @@
   border: 1.5px solid var(--graphite);
   padding: 0.5em 1.1em;
   border-radius: 100px;
-  cursor: pointer;
   letter-spacing: 0.01em;
   transition: background 0.2s ease, color 0.2s ease;
 }
@@ -213,7 +212,6 @@
   height: clamp(180px, 20vw, 320px); /* gemeinsame Höhe für ALLE Karten */
   aspect-ratio: 3 / 4; /* Standard: Hochformat. Für Querformat-Ausflüge → .photo-trip-card--landscape zusätzlich setzen */
   overflow: hidden;
-  cursor: pointer;
   flex: 0 0 auto; /* Breite fix nach aspect-ratio, kein Strecken/Schrumpfen */
   transition: filter 0.3s ease;
 }
