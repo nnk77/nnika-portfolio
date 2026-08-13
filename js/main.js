@@ -45,7 +45,21 @@
     homeLogo.classList.add('logo-pop-in');
     homeLogo.addEventListener(
       'animationend',
-      () => homeLogo.classList.remove('logo-pop-in'),
+      () => {
+        // 🐛 FIX: Klasse NICHT einfach entfernen — das liess das
+        // Element auf die Basis-Regel (.home__logo mit dem normalen
+        // Fade-In) zurückfallen, wodurch nnikaFadeInUp direkt im
+        // Anschluss NEU startete ("doppelte Animation": erst Pop,
+        // dann nochmal von unten einfaden). Stattdessen Animation
+        // explizit stilllegen und Endzustand (voll sichtbar, keine
+        // Transformation) per Inline-Style fixieren — das überstimmt
+        // jede CSS-Klassen-Regel dauerhaft, unabhängig davon, ob
+        // logo-pop-in danach noch entfernt wird oder nicht.
+        homeLogo.style.animation = 'none';
+        homeLogo.style.opacity = '1';
+        homeLogo.style.transform = 'none';
+        homeLogo.classList.remove('logo-pop-in');
+      },
       { once: true }
     );
   }

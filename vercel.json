@@ -1,0 +1,28 @@
+{
+    "redirects": [
+      { "source": "/pages/about.html", "destination": "/about", "permanent": true },
+      { "source": "/pages/portfolio.html", "destination": "/portfolio", "permanent": true },
+      { "source": "/pages/portfolio-social.html", "destination": "/portfolio/social-content", "permanent": true },
+      { "source": "/pages/portfolio-motion.html", "destination": "/portfolio/motion-graphics", "permanent": true },
+      { "source": "/pages/portfolio-web.html", "destination": "/portfolio/web-editorial", "permanent": true },
+      { "source": "/pages/portfolio-video.html", "destination": "/portfolio/videography", "permanent": true },
+      { "source": "/pages/portfolio-photo.html", "destination": "/portfolio/photography", "permanent": true },
+      { "source": "/pages/portfolio-snow.html", "destination": "/portfolio/snowsport", "permanent": true },
+      { "source": "/pages/polaroids.html", "destination": "/polaroids", "permanent": true },
+      { "source": "/pages/imprint.html", "destination": "/imprint", "permanent": true },
+      { "source": "/pages/privacy.html", "destination": "/privacy", "permanent": true }
+    ],
+    "rewrites": [
+      { "source": "/about", "destination": "/pages/about.html" },
+      { "source": "/portfolio", "destination": "/pages/portfolio.html" },
+      { "source": "/portfolio/social-content", "destination": "/pages/portfolio-social.html" },
+      { "source": "/portfolio/motion-graphics", "destination": "/pages/portfolio-motion.html" },
+      { "source": "/portfolio/web-editorial", "destination": "/pages/portfolio-web.html" },
+      { "source": "/portfolio/videography", "destination": "/pages/portfolio-video.html" },
+      { "source": "/portfolio/photography", "destination": "/pages/portfolio-photo.html" },
+      { "source": "/portfolio/snowsport", "destination": "/pages/portfolio-snow.html" },
+      { "source": "/polaroids", "destination": "/pages/polaroids.html" },
+      { "source": "/imprint", "destination": "/pages/imprint.html" },
+      { "source": "/privacy", "destination": "/pages/privacy.html" }
+    ]
+  }
