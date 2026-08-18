@@ -77,13 +77,12 @@
       <a href="/" class="polaroid-load-more__home">&lt; back to home</a>
     </div>
 
-    <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt)
-         data-cursor="light" auf Backdrop + Panel: beide sind dunkel,
+    <!-- LIGHTBOX — keine Metadaten mehr (Datum/Kamera/Ort entfernt) auf Backdrop + Panel: beide sind dunkel,
          Cursor soll gelb bleiben solange die Lightbox offen ist,
          egal wo genau man drüber hovert -->
     <div class="polaroid-lightbox" id="polaroidLightbox" aria-hidden="true">
-      <div class="polaroid-lightbox__backdrop" id="lightboxBackdrop" data-cursor="light"></div>
-      <div class="polaroid-lightbox__panel" data-cursor="light">
+      <div class="polaroid-lightbox__backdrop" id="lightboxBackdrop"></div>
+      <div class="polaroid-lightbox__panel">
         <button class="polaroid-lightbox__close" id="lightboxClose" aria-label="Close">✕</button>
         <img class="polaroid-lightbox__img" id="lightboxImg" src="" alt="" />
         <a class="polaroid-lightbox__download" id="lightboxDownload" href="" download>Download ↓</a>
@@ -92,7 +91,7 @@
 
   </main>
 
-  <footer class="site-footer" data-cursor="light">
+  <footer class="site-footer">
     <div>
       <div class="site-footer__brand-row">
         <a href="/" class="site-footer__logo" aria-label="*nnika — back to home">

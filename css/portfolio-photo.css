@@ -72,35 +72,6 @@
 
 
 /* ------------------------------------------------------------
-   HOVER-HINWEIS (Desktop) — Pendant zu .photo-mobile-hint
-   Gleiche Optik: schlichter Text statt Button-Look, gedämpfte
-   Farbe, kursiv, gestrichelte Unterstreichung. Auf Desktop immer
-   sichtbar (Kamera-übergreifend, kein Tab-Wechsel-Text nötig),
-   auf Mobile ausgeblendet — dort übernimmt .photo-mobile-hint
-   mit dynamischem, tab-abhängigem Text.
------------------------------------------------------------- */
-.photo-desktop-hint {
-  display: block;
-  font-family: var(--font-main);
-  font-size: 0.8rem;
-  font-weight: 500;
-  font-style: italic;
-  color: var(--graphite);
-  opacity: 0.55;
-  border-bottom: 1.5px dashed rgba(46, 46, 48, 0.4);
-  padding-bottom: 2px;
-  width: fit-content;
-  margin: 0 0 1.5rem;
-}
-
-@media (max-width: 768px) {
-  .photo-desktop-hint {
-    display: none;
-  }
-}
-
-
-/* ------------------------------------------------------------
    PHOTO GRID (aktuell ungenutzt, da iPhone-Tab entfernt wurde —
    bewusst NICHT gelöscht, falls iPhone-Fotos später wieder
    dazukommen sollen, siehe Chat)
@@ -388,20 +359,12 @@
 
 
 /* ------------------------------------------------------------
-   MOBILE — Standby-Look + Auto-Shuffle-Hinweis
-   Auf Touch-Geräten gibt's kein Hover, daher: die erste Karte
-   pro sichtbarem Grid shuffelt automatisch (via photo-filter.js),
-   alle anderen sind leicht ausgegraut ("Standby"). Tippen auf
-   eine Karte übernimmt den Auto-Shuffle auf diese Karte.
+   MOBILE — Grid-Layout-Anpassung
+   Auf Touch-Geräten gibt's kein Hover, jede Karte zeigt einfach
+   statisch ihr erstes Bild (Cover) — keine Interaktion nötig.
+   Hier nur noch die Spalten-/Grössen-Anpassung fürs schmalere
+   Layout.
 ------------------------------------------------------------ */
-.photo-trip-card.is-standby {
-  filter: grayscale(35%) brightness(0.82);
-}
-
-.photo-mobile-hint {
-  display: none;
-}
-
 @media (max-width: 768px) {
   /* Canon/Fujifilm (Grid): 2 statt 4 Spalten */
   .photo-trip-grid--uniform {
@@ -413,25 +376,5 @@
   .photo-trip-grid:not(.photo-trip-grid--uniform) .photo-trip-card,
   .photo-trip-grid:not(.photo-trip-grid--uniform) .photo-camera-card {
     height: clamp(140px, 42vw, 220px);
-  }
-
-  /* Schlichter Text statt Button-Look — gleiche Optik wie
-     "Instagram coming soon" bei Social Content (dashed
-     Unterstreichung, kursiv, gedämpfte Farbe). Sitzt als normales
-     Element VOR dem Grid (nicht mehr absolut über den Bildern),
-     dadurch automatisch mit echtem Abstand statt Überlappung. */
-  .photo-mobile-hint {
-    display: block;
-    position: static;
-    font-family: var(--font-main);
-    font-size: 0.8rem;
-    font-weight: 500;
-    font-style: italic;
-    color: var(--graphite);
-    opacity: 0.55;
-    border-bottom: 1.5px dashed rgba(46, 46, 48, 0.4);
-    padding-bottom: 2px;
-    width: fit-content;
-    margin: 0 0 1rem;
   }
 }

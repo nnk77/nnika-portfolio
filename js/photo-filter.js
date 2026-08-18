@@ -4,11 +4,11 @@
 //   1) Kamera-Filter-Buttons
 //   2) Kameras mit Trip-Karten (Canon, Fujifilm, Sony, Analog):
 //      eigenes Grid statt Einzelbilder
-//   3) Shuffle-Loop auf Trip-Karten:
-//      - Desktop: Hover startet/stoppt den Loop
-//      - Mobile (kein Hover): die erste Karte pro Grid shuffelt
-//        automatisch, alle anderen sind "im Standby" (ausgegraut).
-//        Tippen auf eine Karte übernimmt den Auto-Shuffle.
+//   3) Shuffle-Loop auf Trip-Karten — NUR Desktop (Hover startet/
+//      stoppt den Loop). Auf Mobile/Touch zeigt jede Karte einfach
+//      statisch ihr erstes Bild (Cover) — keine Tap-Interaktion
+//      mehr, die frühere Mobile-Tap-Shuffle-Logik wurde bewusst
+//      entfernt, da sie auf iOS nicht zuverlässig funktionierte.
 //   4) Fade-In-Animation beim ersten Laden UND bei jedem Tab-Wechsel
 // ============================================================
 
@@ -27,19 +27,9 @@ document.addEventListener('DOMContentLoaded', () => {
     sony: document.getElementById('sonyGrid'),
   };
 
-  const isMobile = () => window.matchMedia('(max-width: 768px)').matches;
-
-  // Ein einziges wiederverwendetes Hinweis-Element ("Tap the
-  // photos to see more"), wird per JS immer VOR das gerade aktive
-  // Grid gesetzt statt eins pro Grid zu erzeugen
-  const mobileHint = document.createElement('span');
-  mobileHint.className = 'photo-mobile-hint';
-  mobileHint.textContent = 'Tap the photos to see more';
-
 
   // ------------------------------------------------------------
-  // SHUFFLE-KERN — wiederverwendbar für Hover (Desktop) UND
-  // Auto-Shuffle/Tap (Mobile).
+  // SHUFFLE-KERN — nur noch für den Desktop-Hover-Loop genutzt.
   // ------------------------------------------------------------
   const CYCLE_INTERVAL_MS = 500;
   const shuffleIntervals = new Map(); // card → intervalId
@@ -115,7 +105,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (matchingTripGrid) {
       if (photoGrid) photoGrid.classList.add('hidden');
       matchingTripGrid.classList.remove('hidden');
-      setupMobileShuffle(matchingTripGrid);
       playGridRevealAnimation(matchingTripGrid);
     } else {
       if (photoGrid) photoGrid.classList.remove('hidden');
@@ -146,79 +135,16 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   // ------------------------------------------------------------
-  // 2) DESKTOP — Hover-Loop
+  // 2) DESKTOP — Hover-Loop (einzige verbleibende Shuffle-
+  //    Interaktion — auf Touch-Geräten greift @media (hover:hover)
+  //    in der CSS ohnehin nicht, daher hier kein isMobile()-Check
+  //    mehr nötig)
   // ------------------------------------------------------------
   const tripCards = document.querySelectorAll('.photo-trip-card');
 
   tripCards.forEach((card) => {
-    card.addEventListener('mouseenter', () => {
-      if (isMobile()) return;
-      startShuffle(card);
-    });
-
-    card.addEventListener('mouseleave', () => {
-      if (isMobile()) return;
-      stopShuffle(card);
-    });
+    card.addEventListener('mouseenter', () => startShuffle(card));
+    card.addEventListener('mouseleave', () => stopShuffle(card));
   });
-
-
-  // ------------------------------------------------------------
-  // 3) MOBILE — Auto-Shuffle + Tap-Übernahme
-  //    🐛 FIX: bisher nur 'click' registriert — auf iOS Safari
-  //    kann ein 'click' auf Elementen mit :hover-Styles (auch
-  //    nach dem CSS-Fix von letztens) in manchen Fällen weiterhin
-  //    verzögert oder inkonsistent feuern. 'touchstart' zusätzlich
-  //    registriert garantiert eine SOFORTIGE Reaktion beim ersten
-  //    Antippen, unabhängig von Safaris Klick-Simulation-Timing.
-  //    Doppel-Auslösung (touchstart UND click kurz danach) ist
-  //    unkritisch: der Handler bricht beim zweiten Aufruf selbst
-  //    ab, da "mobileActiveCard === card" dann bereits zutrifft.
-  // ------------------------------------------------------------
-  let mobileActiveCard = null;
-
-  function handleMobileCardActivate(event, card) {
-    if (!isMobile()) return;
-    if (mobileActiveCard === card) return;
-
-    event.preventDefault();
-
-    if (mobileActiveCard) {
-      stopShuffle(mobileActiveCard);
-      mobileActiveCard.classList.add('is-standby');
-    }
-
-    card.classList.remove('is-standby');
-    startShuffle(card);
-    mobileActiveCard = card;
-  }
-
-  function setupMobileShuffle(grid) {
-    if (!isMobile() || !grid) return;
-
-    const cards = grid.querySelectorAll('.photo-trip-card');
-    if (cards.length === 0) return;
-
-    cards.forEach((card) => {
-      stopShuffle(card);
-      card.classList.remove('is-standby');
-    });
-
-    grid.parentNode.insertBefore(mobileHint, grid);
-
-    const firstCard = cards[0];
-    mobileActiveCard = firstCard;
-    startShuffle(firstCard);
-
-    cards.forEach((card, index) => {
-      if (index !== 0) card.classList.add('is-standby');
-
-      if (card.dataset.mobileTapBound === 'true') return;
-      card.dataset.mobileTapBound = 'true';
-
-      card.addEventListener('touchstart', (event) => handleMobileCardActivate(event, card), { passive: false });
-      card.addEventListener('click', (event) => handleMobileCardActivate(event, card));
-    });
-  }
 
 });
