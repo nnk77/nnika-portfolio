@@ -212,7 +212,13 @@
 
 .portfolio__table:has(.category-item:hover) > img,
 .portfolio__table:has(.category-item:focus-visible) > img {
-  filter: blur(3px) brightness(0.65) drop-shadow(8px 6px 20px rgba(0, 0, 0, 0.35));
+  /* 🐛 PERFORMANCE-FIX: blur() entfernt — war der teuerste Filter
+     fürs GPU-Rendering, gerade bei diesem grossen Bild (970x1413px).
+     Führte zu spürbarem Ruckeln beim Hovern über den Tisch.
+     brightness() allein erzeugt optisch einen ähnlichen "abgesetzt"-
+     Effekt, ist aber ein einfacher Multiplikations-Filter statt
+     einer aufwändigen Pixel-Faltung — deutlich günstiger. */
+  filter: brightness(0.65) drop-shadow(8px 6px 20px rgba(0, 0, 0, 0.35));
 }
 
 
@@ -287,7 +293,10 @@
 .portfolio__categories:has(.category-item:hover) .category-item:not(:hover) video,
 .portfolio__categories:has(.category-item:focus-visible) .category-item:not(:focus-visible) img,
 .portfolio__categories:has(.category-item:focus-visible) .category-item:not(:focus-visible) video {
-  filter: blur(2px) brightness(0.55);
+  /* 🐛 PERFORMANCE-FIX: blur() entfernt, siehe Kommentar weiter
+     oben beim Tisch-Hintergrund — hier besonders relevant, da das
+     bei JEDEM Hover gleichzeitig bis zu 5 Bilder betrifft. */
+  filter: brightness(0.55);
 }
 
 
@@ -327,7 +336,12 @@
 
 .portfolio__table:has(.category-item:hover) .table-prop,
 .portfolio__table:has(.category-item:focus-visible) .table-prop {
-  filter: blur(2px) brightness(0.55);
+  /* 🐛 PERFORMANCE-FIX: blur() entfernt — betraf alle 9 Deko-
+     Objekte gleichzeitig bei jedem Hover, wahrscheinlich der
+     grösste Einzelbeitrag zum Ruckeln (9 Bilder + Tisch + bis zu
+     5 Kategorie-Bilder = bis zu 15 gleichzeitig weichgezeichnete
+     Bilder pro Mausbewegung). */
+  filter: brightness(0.55);
 }
 
 .category-label {
